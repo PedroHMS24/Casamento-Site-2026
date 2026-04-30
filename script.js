@@ -7,7 +7,7 @@ const imagens = [];
 
 let fotoAtual = 0;
 
-/* galeria + carrossel */
+/* gera tudo */
 for(let i = 1; i <= totalFotos; i++){
 
     const nome = `foto${i}.jpg`;
@@ -46,25 +46,23 @@ for(let i = 1; i <= totalFotos; i++){
     gallery.appendChild(item);
 }
 
-/* duplicação para loop infinito */
+/* duplica carrossel */
 for(let i = 1; i <= totalFotos; i++){
 
     const nome = `foto${i}.jpg`;
 
-    const carouselImg = document.createElement("img");
-    carouselImg.src = `public/${nome}`;
+    const img = document.createElement("img");
+    img.src = `public/${nome}`;
 
-    carouselImg.onclick = () => abrirModal(i - 1);
+    img.onclick = () => abrirModal(i - 1);
 
-    carouselTrack.appendChild(carouselImg);
+    carouselTrack.appendChild(img);
 }
 
 /* modal */
 function abrirModal(index){
     fotoAtual = index;
-
     document.getElementById("modal").style.display = "block";
-
     atualizarModal();
 }
 
@@ -117,7 +115,7 @@ document.addEventListener("keydown", function(event){
     }
 });
 
-/* fechar clicando fora */
+/* clicar fora fecha */
 window.onclick = function(event){
 
     const modal = document.getElementById("modal");
@@ -127,7 +125,7 @@ window.onclick = function(event){
     }
 };
 
-/* baixar tudo */
+/* download */
 function baixarTudo(){
     window.location.href = "public/fotos.rar";
 }

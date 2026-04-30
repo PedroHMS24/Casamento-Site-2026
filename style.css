@@ -10,17 +10,15 @@ html{
     scroll-behavior:smooth;
 }
 
-/* body */
 body{
     font-family:'Cinzel', serif;
+    color:#2d2d2d;
     overflow-x:hidden;
-    color:#2b2b2b;
 
     background:
-        radial-gradient(
-            circle at top,
-            rgba(255,255,255,.72),
-            rgba(255,248,245,.90)
+        linear-gradient(
+            rgba(255,250,248,.84),
+            rgba(255,250,248,.90)
         ),
         url("public/fundo.png");
 
@@ -30,7 +28,7 @@ body{
     background-attachment:fixed;
 }
 
-/* overlay premium */
+/* fundo elegante */
 body::before{
     content:"";
     position:fixed;
@@ -39,19 +37,19 @@ body::before{
     background:
         radial-gradient(
             circle at top right,
-            rgba(212,175,55,.06),
+            rgba(212,175,55,.05),
             transparent 30%
         ),
         radial-gradient(
             circle at bottom left,
-            rgba(106,15,37,.06),
+            rgba(106,15,37,.05),
             transparent 30%
         );
 
     pointer-events:none;
 }
 
-/* abertura */
+/* intro */
 .intro{
     position:fixed;
     inset:0;
@@ -67,7 +65,7 @@ body::before{
     animation:introFade 3s forwards;
 }
 
-.intro-content{
+.intro-box{
     text-align:center;
 }
 
@@ -76,10 +74,9 @@ body::before{
     color:#6a0f25;
 }
 
-.intro-line{
+.intro-divider{
     width:180px;
     height:2px;
-
     margin:20px auto;
 
     background:#c9a227;
@@ -89,12 +86,12 @@ body::before{
 
 /* hero */
 .hero{
-    padding:90px 20px 50px;
+    padding:90px 20px 40px;
     display:flex;
     justify-content:center;
 }
 
-.hero-card{
+.hero-content{
     background:rgba(255,255,255,.72);
     backdrop-filter:blur(10px);
 
@@ -102,30 +99,29 @@ body::before{
     border-radius:24px;
 
     box-shadow:
-        0 20px 40px rgba(0,0,0,.08);
+        0 18px 35px rgba(0,0,0,.08);
 
     text-align:center;
 
-    animation:fadeUp 1.2s ease;
+    animation:fadeUp 1s ease;
 }
 
-.hero-card h1{
+.hero-content h1{
     font-size:clamp(2rem,5vw,4rem);
     color:#6a0f25;
 
-    animation:titleFloat 5s infinite ease-in-out;
+    animation:titleFloat 6s infinite ease-in-out;
 }
 
-.hero-card p{
-    margin-top:20px;
+.hero-content p{
+    margin-top:18px;
     color:#666;
-    font-size:1rem;
 }
 
 /* carrossel */
-.carousel-section{
+.carousel-wrapper{
     overflow:hidden;
-    padding:30px 0;
+    padding:25px 0;
 }
 
 .carousel-track{
@@ -133,7 +129,7 @@ body::before{
     gap:20px;
     width:max-content;
 
-    animation:carouselMove 80s linear infinite;
+    animation:carouselMove 220s linear infinite;
 }
 
 .carousel-track img{
@@ -151,7 +147,7 @@ body::before{
 
     cursor:pointer;
 
-    transition:.4s ease;
+    transition:.35s ease;
 }
 
 .carousel-track img:hover{
@@ -173,7 +169,7 @@ body::before{
     gap:25px;
 }
 
-/* card */
+/* cards */
 .gallery-item{
     background:white;
 
@@ -181,7 +177,7 @@ body::before{
     overflow:hidden;
 
     box-shadow:
-        0 12px 24px rgba(0,0,0,.08);
+        0 10px 25px rgba(0,0,0,.08);
 
     transition:.35s ease;
 
@@ -193,9 +189,6 @@ body::before{
     transform:
         translateY(-8px)
         scale(1.02);
-
-    box-shadow:
-        0 20px 35px rgba(0,0,0,.14);
 }
 
 .gallery-item img{
@@ -220,7 +213,7 @@ body::before{
 }
 
 .download-btn{
-    padding:12px 20px;
+    padding:12px 18px;
 
     border:none;
     border-radius:12px;
@@ -233,7 +226,6 @@ body::before{
         );
 
     color:white;
-
     font-family:'Cinzel', serif;
 
     cursor:pointer;
@@ -246,12 +238,12 @@ body::before{
 }
 
 /* botão geral */
-.download-all{
+.download-area{
     text-align:center;
     margin:40px 0;
 }
 
-.download-all button{
+.download-area button{
     padding:16px 28px;
 
     border:none;
@@ -265,7 +257,6 @@ body::before{
         );
 
     color:white;
-
     font-family:'Cinzel', serif;
 
     cursor:pointer;
@@ -273,7 +264,7 @@ body::before{
     transition:.3s ease;
 }
 
-.download-all button:hover{
+.download-area button:hover{
     transform:translateY(-4px);
 }
 
@@ -283,14 +274,14 @@ body::before{
     position:fixed;
     inset:0;
 
-    background:rgba(0,0,0,.95);
+    background:rgba(0,0,0,.94);
 
     z-index:9999;
 
     animation:fadeModal .3s ease;
 }
 
-.modal-content{
+.modal-image{
     display:block;
     margin:auto;
     margin-top:40px;
@@ -298,7 +289,7 @@ body::before{
     max-width:90%;
     max-height:85vh;
 
-    border-radius:18px;
+    border-radius:20px;
 
     animation:zoomModal .35s ease;
 }
@@ -324,8 +315,8 @@ body::before{
     cursor:pointer;
 }
 
-/* navegação modal */
-.nav{
+/* setas */
+.modal-nav{
     position:absolute;
     top:50%;
 
@@ -347,7 +338,7 @@ body::before{
     transition:.3s ease;
 }
 
-.nav:hover{
+.modal-nav:hover{
     background:rgba(255,255,255,.25);
 }
 
@@ -394,12 +385,8 @@ body::before{
 }
 
 @keyframes lineGrow{
-    from{
-        width:0;
-    }
-    to{
-        width:180px;
-    }
+    from{width:0;}
+    to{width:180px;}
 }
 
 @keyframes fadeUp{
@@ -476,15 +463,15 @@ body::before{
         max-width:300px;
     }
 
-    .hero-card{
+    .hero-content{
         width:92%;
     }
 
-    .hero-card h1{
+    .hero-content h1{
         font-size:1.8rem;
     }
 
-    .nav{
+    .modal-nav{
         width:40px;
         height:40px;
         font-size:1.2rem;
