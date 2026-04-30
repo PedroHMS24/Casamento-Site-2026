@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&display=swap');
 
 /* Reset */
 * {
@@ -10,62 +10,83 @@
 /* Corpo */
 body {
     min-height: 100vh;
-    font-family: 'Cormorant Garamond', serif;
-    color: #2f2f2f;
-    background: url("public/fundo2.jpg") center center / cover no-repeat fixed;
+    font-family: 'Cinzel', serif;
+    color: #f8f4ef;
+
+    background:
+        url("public/fundo.png") center center / cover no-repeat fixed;
+
     position: relative;
     overflow-x: hidden;
 }
 
-/* Overlay elegante */
+/* Overlay vinho */
 body::before {
     content: "";
     position: fixed;
     inset: 0;
+
     background:
         linear-gradient(
             to bottom,
-            rgba(255,255,255,0.18),
-            rgba(255,255,255,0.30)
+            rgba(90, 0, 15, 0.72),
+            rgba(122, 0, 25, 0.62)
         );
-    backdrop-filter: blur(3px);
+
     z-index: -1;
 }
 
-/* Título principal */
+/* Título inspirado no convite */
 h1 {
     width: fit-content;
-    max-width: 90%;
+    max-width: 95%;
+
     margin: 2rem auto 3rem auto;
-    padding: 1rem 2rem;
+    padding: 1.4rem 2.5rem;
 
     text-align: center;
-    font-size: clamp(2rem, 5vw, 4rem);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.8px;
 
-    color: #8b1c4a;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 1px;
 
-    background: rgba(255,255,255,0.75);
-    backdrop-filter: blur(8px);
+    color: #ffffff;
 
-    border-radius: 22px;
+    text-shadow:
+        0 2px 4px rgba(0,0,0,.6),
+        0 4px 10px rgba(0,0,0,.5);
 
-    box-shadow:
-        0 10px 35px rgba(0,0,0,0.08),
-        inset 0 1px 0 rgba(255,255,255,0.35);
+    position: relative;
 
-    animation: titleFade 1.2s ease;
+    animation: titleEntrance 1.2s ease;
 }
 
-/* Ornamento */
-h1::after {
-    content: "❦";
+/* Subdetalhe dourado */
+h1::before {
+    content: "✦ 2026 ✦";
     display: block;
-    margin-top: 10px;
-    font-size: 1.4rem;
-    opacity: 0.7;
+
+    font-size: 1.1rem;
+    font-weight: 600;
+
+    color: #D4AF37;
+
+    margin-bottom: 10px;
+
+    text-shadow:
+        0 0 8px rgba(212,175,55,.5);
+}
+
+/* Alianças decorativas */
+h1::after {
+    content: "💍 💍";
+    display: block;
+
+    margin-top: 15px;
+    font-size: 1.6rem;
+
+    animation: pulseGold 2s infinite ease-in-out;
 }
 
 /* Área principal */
@@ -78,47 +99,52 @@ main {
 .gallery {
     width: 100%;
     max-width: 1400px;
+
     margin: auto;
     padding: 20px;
 
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 20px;
+    gap: 22px;
 }
 
 /* Card */
 .gallery-item {
-    background: rgba(255,255,255,0.90);
-    backdrop-filter: blur(6px);
+    background: rgba(122, 0, 25, 0.82);
 
-    border-radius: 18px;
+    border: 1px solid rgba(212,175,55,.18);
+
+    border-radius: 20px;
     overflow: hidden;
 
     box-shadow:
-        0 8px 20px rgba(0,0,0,0.08);
+        0 12px 30px rgba(0,0,0,.25);
 
     transition:
         transform .35s ease,
         box-shadow .35s ease;
 
-    animation: fadeUp .8s ease forwards;
+    animation: cardReveal .8s ease forwards;
     opacity: 0;
 }
 
 /* Hover card */
 .gallery-item:hover {
-    transform: translateY(-8px) scale(1.02);
+    transform: translateY(-8px);
 
     box-shadow:
-        0 18px 35px rgba(0,0,0,0.15);
+        0 18px 40px rgba(0,0,0,.35),
+        0 0 20px rgba(212,175,55,.15);
 }
 
 /* Imagem */
 .gallery-item img {
     width: 100%;
     height: 230px;
+
     object-fit: cover;
     display: block;
+
     cursor: pointer;
 
     transition:
@@ -129,82 +155,81 @@ main {
 /* Hover imagem */
 .gallery-item:hover img {
     transform: scale(1.05);
-    filter: brightness(1.05);
+    filter: brightness(1.08);
 }
 
-/* Botão download individual */
+/* Botão baixar */
 .download-btn {
     margin: 12px auto;
     padding: 12px 18px;
 
-    border: none;
+    border: 1px solid rgba(212,175,55,.25);
     border-radius: 12px;
 
-    background: linear-gradient(
-        135deg,
-        #b0345b,
-        #8b1c4a
-    );
+    background:
+        linear-gradient(
+            135deg,
+            #A1122F,
+            #7A0019
+        );
 
     color: white;
-    font-size: 0.95rem;
+
+    font-family: 'Cinzel', serif;
+    font-size: .8rem;
     font-weight: 600;
 
     cursor: pointer;
 
-    transition:
-        transform .3s ease,
-        box-shadow .3s ease;
+    transition: .3s ease;
 }
 
 .download-btn::before {
     content: "⬇ ";
 }
 
-/* Hover botão */
 .download-btn:hover {
-    transform: scale(1.04);
+    transform: scale(1.05);
 
     box-shadow:
-        0 8px 18px rgba(176,52,91,0.35);
-}
-
-/* Área baixar tudo */
-.download-all {
-    text-align: center;
-    margin: 2rem 0 3rem;
+        0 10px 20px rgba(212,175,55,.25);
 }
 
 /* Botão baixar tudo */
+.download-all {
+    text-align: center;
+    margin: 2.5rem 0;
+}
+
 .download-all button {
-    padding: 15px 25px;
+    padding: 15px 28px;
 
     border: none;
-    border-radius: 14px;
+    border-radius: 16px;
 
-    background: linear-gradient(
-        135deg,
-        #6a5acd,
-        #483d8b
-    );
+    background:
+        linear-gradient(
+            135deg,
+            #D4AF37,
+            #B8860B
+        );
 
-    color: white;
-    font-size: 1rem;
-    font-weight: 600;
+    color: #7A0019;
+
+    font-family: 'Cinzel', serif;
+    font-size: .9rem;
+    font-weight: 700;
 
     cursor: pointer;
 
-    transition:
-        transform .3s ease,
-        box-shadow .3s ease;
+    transition: .3s ease;
 }
 
-/* Hover botão geral */
 .download-all button:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
 
     box-shadow:
-        0 10px 20px rgba(72,61,139,0.35);
+        0 14px 25px rgba(212,175,55,.28);
 }
 
 /* Modal */
@@ -212,16 +237,16 @@ main {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 9999;
 
+    background: rgba(0,0,0,.92);
+
+    z-index: 9999;
     padding: 20px;
 
-    background: rgba(0,0,0,0.88);
-
-    animation: fadeModal .25s ease;
+    animation: fadeModal .3s ease;
 }
 
-/* Conteúdo modal */
+/* Imagem modal */
 .modal-content {
     display: block;
     margin: auto;
@@ -229,10 +254,7 @@ main {
     max-width: 92%;
     max-height: 88vh;
 
-    border-radius: 16px;
-
-    box-shadow:
-        0 0 30px rgba(255,255,255,0.08);
+    border-radius: 18px;
 
     animation: zoomIn .35s ease;
 }
@@ -243,8 +265,8 @@ main {
     top: 18px;
     right: 18px;
 
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
 
     border-radius: 50%;
 
@@ -252,48 +274,34 @@ main {
     align-items: center;
     justify-content: center;
 
-    background: rgba(0,0,0,0.75);
-    color: white;
+    background: rgba(122,0,25,.88);
 
-    font-size: 1.6rem;
-    font-weight: bold;
+    color: white;
+    font-size: 1.5rem;
 
     cursor: pointer;
 
-    transition:
-        transform .3s ease,
-        background .3s ease;
-
-    box-shadow:
-        0 6px 16px rgba(0,0,0,0.3);
+    transition: .3s ease;
 }
 
-/* Hover fechar */
 .close:hover {
-    background: rgba(255,0,0,0.75);
+    background: rgba(180,20,20,.85);
     transform: scale(1.08);
 }
 
-/* Container corações */
-.hearts {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-}
-
-/* Coração */
+/* Corações dourados */
 .heart {
     position: fixed;
-    color: rgba(255, 80, 120, 0.7);
-    animation: fall linear forwards;
+    color: rgba(212,175,55,.72);
+
+    animation: heartFall linear forwards;
 }
 
 /* Animações */
-@keyframes titleFade {
+@keyframes titleEntrance {
     from {
         opacity: 0;
-        transform: translateY(-30px);
+        transform: translateY(-35px);
     }
     to {
         opacity: 1;
@@ -301,7 +309,7 @@ main {
     }
 }
 
-@keyframes fadeUp {
+@keyframes cardReveal {
     from {
         opacity: 0;
         transform: translateY(25px);
@@ -315,40 +323,29 @@ main {
 @keyframes zoomIn {
     from {
         opacity: 0;
-        transform: scale(.7);
-        filter: blur(8px);
+        transform: scale(.75);
     }
     to {
         opacity: 1;
         transform: scale(1);
-        filter: blur(0);
     }
 }
 
 @keyframes fadeModal {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
-@keyframes fall {
+@keyframes pulseGold {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+@keyframes heartFall {
     to {
         transform: translateY(100vh);
         opacity: 0;
-    }
-}
-
-/* Tablet */
-@media (max-width: 900px) {
-    .gallery {
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    }
-
-    .gallery-item img {
-        height: 190px;
     }
 }
 
@@ -360,9 +357,8 @@ main {
 
     h1 {
         width: 92%;
-        padding: 1rem 1.2rem;
-        margin: 1.5rem auto 2rem;
-        font-size: 1.8rem;
+        font-size: 1.6rem;
+        padding: 1rem;
     }
 
     .gallery {
@@ -375,27 +371,14 @@ main {
         height: 150px;
     }
 
-    .download-btn {
-        width: 90%;
-        font-size: 0.8rem;
-        padding: 10px;
-    }
-
+    .download-btn,
     .download-all button {
         width: 90%;
-        font-size: 0.95rem;
     }
 
     .close {
         width: 38px;
         height: 38px;
         font-size: 1.2rem;
-        top: 10px;
-        right: 10px;
-    }
-
-    .modal-content {
-        max-width: 96%;
-        max-height: 82vh;
     }
 }
