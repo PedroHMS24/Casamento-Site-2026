@@ -13,26 +13,24 @@ const imagens = [];
 
 let fotoAtual = 0;
 
-/* tocar música */
+/* música */
 async function tocarMusica(){
 
 try{
 
-music.currentTime=0;
 music.volume=.25;
 
 await music.play();
 
 }catch(error){}
+
 }
 
-/* desktop */
 window.addEventListener(
 "load",
 tocarMusica
 );
 
-/* celular */
 document.addEventListener(
 "touchstart",
 tocarMusica,
@@ -45,7 +43,7 @@ tocarMusica,
 { once:true }
 );
 
-/* gerar imagens */
+/* gerar fotos */
 for(let i=1;i<=totalFotos;i++){
 
 const nome=`foto${i}.jpg`;
@@ -53,19 +51,21 @@ const nome=`foto${i}.jpg`;
 imagens.push(nome);
 
 /* carrossel */
-const img=
+const carouselImg =
 document.createElement("img");
 
-img.src=
+carouselImg.src=
 `./public/${nome}`;
 
-img.onclick=
+carouselImg.onclick=
 ()=>abrirModal(i-1);
 
-carouselTrack.appendChild(img);
+carouselTrack.appendChild(
+carouselImg
+);
 
 /* galeria */
-const item=
+const item =
 document.createElement("div");
 
 item.className=
@@ -89,16 +89,16 @@ gallery.appendChild(item);
 
 }
 
-/* duplicação carrossel */
+/* duplicação para loop */
 for(let i=1;i<=totalFotos;i++){
 
-const img=
+const clone =
 document.createElement("img");
 
-img.src=
+clone.src=
 `./public/foto${i}.jpg`;
 
-carouselTrack.appendChild(img);
+carouselTrack.appendChild(clone);
 
 }
 
