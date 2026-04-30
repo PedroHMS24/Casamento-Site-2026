@@ -6,7 +6,7 @@ let slideAtual = 0;
 
 const imagens = [];
 
-/* GALERIA */
+/* cria galeria */
 for(let i = 1; i <= totalFotos; i++){
 
     const nome = `foto${i}.jpg`;
@@ -16,7 +16,7 @@ for(let i = 1; i <= totalFotos; i++){
     const item = document.createElement("div");
     item.className = "gallery-item";
 
-    item.style.animationDelay = `${i * 0.03}s`;
+    item.style.animationDelay = `${i * 0.02}s`;
 
     item.innerHTML = `
         <img
@@ -36,15 +36,18 @@ for(let i = 1; i <= totalFotos; i++){
     gallery.appendChild(item);
 }
 
-/* MODAL */
+/* modal */
 function abrirModal(index){
     fotoAtual = index;
 
-    const modal = document.getElementById("modal");
-    const modalImg = document.getElementById("imgModal");
+    document.getElementById("modal").style.display = "block";
 
-    modal.style.display = "block";
-    modalImg.src = `public/${imagens[fotoAtual]}`;
+    atualizarModal();
+}
+
+function atualizarModal(){
+    document.getElementById("imgModal").src =
+        `public/${imagens[fotoAtual]}`;
 }
 
 function fecharModal(){
@@ -75,13 +78,25 @@ function fotoAnterior(event){
     atualizarModal();
 }
 
-function atualizarModal(){
-    document.getElementById("imgModal").src =
-        `public/${imagens[fotoAtual]}`;
-}
+/* teclado */
+document.addEventListener("keydown", function(event){
 
-/* FECHAR CLICANDO FORA */
+    if(event.key === "ArrowRight"){
+        proximaFoto();
+    }
+
+    if(event.key === "ArrowLeft"){
+        fotoAnterior();
+    }
+
+    if(event.key === "Escape"){
+        fecharModal();
+    }
+});
+
+/* clicar fora fecha */
 window.onclick = function(event){
+
     const modal = document.getElementById("modal");
 
     if(event.target === modal){
@@ -89,28 +104,7 @@ window.onclick = function(event){
     }
 };
 
-/* TECLADO */
-document.addEventListener("keydown", function(event){
-
-    const modal = document.getElementById("modal");
-
-    if(modal.style.display === "block"){
-
-        if(event.key === "ArrowRight"){
-            proximaFoto();
-        }
-
-        if(event.key === "ArrowLeft"){
-            fotoAnterior();
-        }
-
-        if(event.key === "Escape"){
-            fecharModal();
-        }
-    }
-});
-
-/* SLIDESHOW */
+/* slideshow rápido */
 setInterval(() => {
 
     slideAtual++;
@@ -122,33 +116,14 @@ setInterval(() => {
     document.getElementById("slideshow-image").src =
         `public/${imagens[slideAtual]}`;
 
-}, 3500);
+}, 1800);
 
-/* CONTADOR */
-function atualizarContador(){
-
-    const dataEvento = new Date("2026-04-30T00:00:00");
-    const agora = new Date();
-
-    const diferenca = dataEvento - agora;
-
-    const dias = Math.floor(
-        diferenca / (1000 * 60 * 60 * 24)
-    );
-
-    document.getElementById("countdown").innerText =
-        `${dias} dias para o grande dia`;
-}
-
-setInterval(atualizarContador, 1000);
-atualizarContador();
-
-/* BAIXAR TODAS */
+/* baixar tudo */
 function baixarTudo(){
     window.location.href = "public/fotos.rar";
 }
 
-/* VOLTAR TOPO */
+/* topo */
 function voltarTopo(){
     window.scrollTo({
         top:0,

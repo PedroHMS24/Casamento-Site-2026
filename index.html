@@ -3,46 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Celebração dos Casamentos - 2026</title>
-
+    <title>Celebração dos Casamentos - 2026</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <section class="hero">
-        <div class="hero-overlay"></div>
+    <!-- abertura -->
+    <div id="intro" class="intro">
+        <div class="intro-content">
+            <h2>Celebrando o Amor</h2>
+            <div class="gold-line"></div>
+        </div>
+    </div>
 
+    <!-- hero -->
+    <section class="hero">
         <div class="hero-content">
             <h1>Celebração dos Casamentos</h1>
 
             <p class="subtitle">
-                Uma memória eterna de amor, fé e união
+                Um álbum de memórias, promessas e eternidade
             </p>
-
-            <span class="event-date">
-                30 de Abril de 2026
-            </span>
         </div>
     </section>
 
-    <section class="countdown-section">
-        <div id="countdown"></div>
-    </section>
-
+    <!-- slideshow -->
     <section class="slideshow-container">
         <img id="slideshow-image" src="public/foto1.jpg" alt="Slideshow">
     </section>
 
+    <!-- galeria -->
     <main>
-        <div class="gallery" id="gallery"></div>
+        <div id="gallery" class="gallery"></div>
 
         <div class="download-all">
             <button onclick="baixarTudo()">
-                Baixar Todas as Fotos
+                Baixar Álbum Completo
             </button>
         </div>
     </main>
 
+    <!-- modal -->
     <div id="modal" class="modal">
 
         <span class="close" onclick="fecharModal()">
@@ -61,6 +62,7 @@
 
     </div>
 
+    <!-- topo -->
     <button id="backToTop" onclick="voltarTopo()">
         ↑
     </button>

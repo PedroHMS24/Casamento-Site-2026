@@ -12,13 +12,13 @@ html{
 
 body{
     font-family:'Cinzel', serif;
-    color:#2d2d2d;
     overflow-x:hidden;
+    color:#2d2d2d;
 
     background:
         linear-gradient(
-            rgba(255,248,245,.90),
-            rgba(255,248,245,.90)
+            rgba(255,248,245,.80),
+            rgba(255,248,245,.88)
         ),
         url("public/fundo.png");
 
@@ -27,92 +27,79 @@ body{
     background-attachment:fixed;
 }
 
-/* HERO */
-.hero{
-    position:relative;
-    padding:80px 20px;
-    text-align:center;
-    overflow:hidden;
+/* abertura */
+.intro{
+    position:fixed;
+    inset:0;
+    background:#ffffff;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    z-index:99999;
+
+    animation:introFade 3s forwards;
 }
 
-.hero-content{
-    position:relative;
-    z-index:2;
+.intro-content{
+    text-align:center;
+}
+
+.intro h2{
+    font-size:2rem;
+    color:#6a0f25;
+
+    animation:introText 2s ease;
+}
+
+.gold-line{
+    width:200px;
+    height:2px;
+    margin:20px auto;
+
+    background:#c9a227;
+
+    animation:lineGrow 2s ease;
+}
+
+/* hero */
+.hero{
+    padding:80px 20px;
+    text-align:center;
+
+    animation:fadeUp 1.4s ease;
 }
 
 .hero h1{
     font-size:clamp(2rem,5vw,4.5rem);
     color:#6a0f25;
+
     animation:titleFloat 4s infinite ease-in-out;
-}
-
-.hero h1::after{
-    content:"";
-    position:absolute;
-    left:-100%;
-    top:0;
-    width:100%;
-    height:100%;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            rgba(212,175,55,.35),
-            transparent
-        );
-
-    animation:shine 4s infinite;
 }
 
 .subtitle{
     margin-top:20px;
     font-size:1rem;
     color:#666;
-    animation:fadeUp 1s ease;
+
+    letter-spacing:1px;
 }
 
-.event-date{
-    display:block;
-    margin-top:18px;
-    color:#c9a227;
-    font-weight:600;
-    animation:pulseGold 2s infinite;
-}
-
-/* CONTADOR */
-.countdown-section{
-    text-align:center;
-    margin:30px 0;
-}
-
-#countdown{
-    display:inline-block;
-    padding:16px 24px;
-
-    background:white;
-    border-radius:16px;
-
-    color:#6a0f25;
-
-    box-shadow:
-        0 12px 25px rgba(0,0,0,.08);
-
-    animation:pulseSoft 2s infinite;
-}
-
-/* SLIDESHOW */
+/* slideshow */
 .slideshow-container{
-    width:90%;
+    width:92%;
     max-width:1100px;
 
-    margin:30px auto;
+    margin:20px auto 40px auto;
 
     border-radius:20px;
     overflow:hidden;
 
     box-shadow:
-        0 20px 40px rgba(0,0,0,.12);
+        0 20px 40px rgba(0,0,0,.15);
+
+    animation:fadeUp 1.2s ease;
 }
 
 .slideshow-container img{
@@ -121,10 +108,10 @@ body{
 
     object-fit:cover;
 
-    animation:zoomSlide 6s infinite alternate;
+    animation:zoomSlide 2s infinite alternate;
 }
 
-/* GALERIA */
+/* galeria */
 .gallery{
     width:100%;
     max-width:1400px;
@@ -139,29 +126,32 @@ body{
     gap:25px;
 }
 
+/* card */
 .gallery-item{
     background:white;
+
     border-radius:18px;
     overflow:hidden;
 
     box-shadow:
-        0 12px 25px rgba(0,0,0,.08);
+        0 10px 25px rgba(0,0,0,.08);
 
-    transition:.4s ease;
+    transition:.35s ease;
 
     opacity:0;
-    animation:cardFade .8s ease forwards;
+    animation:cardReveal .8s ease forwards;
 }
 
 .gallery-item:hover{
     transform:
-        translateY(-10px)
+        translateY(-8px)
         scale(1.02);
 
     box-shadow:
         0 20px 35px rgba(0,0,0,.14);
 }
 
+/* imagem */
 .gallery-item img{
     width:100%;
     height:260px;
@@ -169,14 +159,14 @@ body{
     object-fit:cover;
     cursor:pointer;
 
-    transition:.4s ease;
+    transition:.35s ease;
 }
 
 .gallery-item:hover img{
     transform:scale(1.05);
 }
 
-/* BOTÃO CARD */
+/* botão card */
 .gallery-item a{
     display:flex;
     justify-content:center;
@@ -184,7 +174,7 @@ body{
 }
 
 .download-btn{
-    padding:12px 18px;
+    padding:12px 20px;
 
     border:none;
     border-radius:12px;
@@ -199,6 +189,7 @@ body{
     color:white;
 
     font-family:'Cinzel', serif;
+
     cursor:pointer;
 
     transition:.3s ease;
@@ -206,19 +197,16 @@ body{
 
 .download-btn:hover{
     transform:scale(1.05);
-
-    box-shadow:
-        0 12px 18px rgba(106,15,37,.25);
 }
 
-/* BAIXAR TUDO */
+/* baixar tudo */
 .download-all{
     text-align:center;
     margin:40px 0;
 }
 
 .download-all button{
-    padding:16px 26px;
+    padding:16px 28px;
 
     border:none;
     border-radius:14px;
@@ -233,6 +221,7 @@ body{
     color:white;
 
     font-family:'Cinzel', serif;
+
     cursor:pointer;
 
     transition:.3s ease;
@@ -242,17 +231,17 @@ body{
     transform:translateY(-4px);
 }
 
-/* MODAL */
+/* modal */
 .modal{
     display:none;
     position:fixed;
     inset:0;
 
-    background:rgba(0,0,0,.92);
+    background:rgba(0,0,0,.94);
 
     z-index:9999;
 
-    animation:fadeModal .3s ease;
+    animation:modalFade .3s ease;
 }
 
 .modal-content{
@@ -268,7 +257,7 @@ body{
     animation:zoomModal .35s ease;
 }
 
-/* FECHAR */
+/* fechar */
 .close{
     position:absolute;
     top:20px;
@@ -289,7 +278,7 @@ body{
     cursor:pointer;
 }
 
-/* SETAS */
+/* setas */
 .nav{
     position:absolute;
     top:50%;
@@ -302,31 +291,29 @@ body{
     border:none;
     border-radius:50%;
 
-    background:rgba(255,255,255,.2);
+    background:rgba(255,255,255,.15);
     color:white;
 
     font-size:1.8rem;
+
     cursor:pointer;
 
     transition:.3s ease;
 }
 
 .nav:hover{
-    background:rgba(255,255,255,.35);
-    transform:
-        translateY(-50%)
-        scale(1.08);
+    background:rgba(255,255,255,.25);
 }
 
 .prev{
-    left:25px;
+    left:20px;
 }
 
 .next{
-    right:25px;
+    right:20px;
 }
 
-/* BACK TO TOP */
+/* topo */
 #backToTop{
     position:fixed;
     bottom:20px;
@@ -341,17 +328,39 @@ body{
     background:#6a0f25;
     color:white;
 
-    font-size:1.4rem;
     cursor:pointer;
-
-    transition:.3s ease;
 }
 
-#backToTop:hover{
-    transform:translateY(-4px);
+/* animações */
+@keyframes introFade{
+    0%{opacity:1;}
+    70%{opacity:1;}
+    100%{
+        opacity:0;
+        visibility:hidden;
+    }
 }
 
-/* ANIMAÇÕES */
+@keyframes introText{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes lineGrow{
+    from{
+        width:0;
+    }
+    to{
+        width:200px;
+    }
+}
+
 @keyframes fadeUp{
     from{
         opacity:0;
@@ -363,7 +372,7 @@ body{
     }
 }
 
-@keyframes cardFade{
+@keyframes cardReveal{
     from{
         opacity:0;
         transform:translateY(25px);
@@ -379,19 +388,10 @@ body{
         transform:translateY(0);
     }
     50%{
-        transform:translateY(-8px);
+        transform:translateY(-6px);
     }
     100%{
         transform:translateY(0);
-    }
-}
-
-@keyframes shine{
-    0%{
-        left:-100%;
-    }
-    100%{
-        left:120%;
     }
 }
 
@@ -400,7 +400,16 @@ body{
         transform:scale(1);
     }
     to{
-        transform:scale(1.06);
+        transform:scale(1.04);
+    }
+}
+
+@keyframes modalFade{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
     }
 }
 
@@ -415,40 +424,7 @@ body{
     }
 }
 
-@keyframes fadeModal{
-    from{
-        opacity:0;
-    }
-    to{
-        opacity:1;
-    }
-}
-
-@keyframes pulseGold{
-    0%{
-        opacity:.7;
-    }
-    50%{
-        opacity:1;
-    }
-    100%{
-        opacity:.7;
-    }
-}
-
-@keyframes pulseSoft{
-    0%{
-        transform:scale(1);
-    }
-    50%{
-        transform:scale(1.03);
-    }
-    100%{
-        transform:scale(1);
-    }
-}
-
-/* MOBILE */
+/* mobile */
 @media(max-width:700px){
 
     body{
@@ -465,16 +441,16 @@ body{
     }
 
     .slideshow-container img{
-        height:250px;
+        height:220px;
+    }
+
+    .hero h1{
+        font-size:1.8rem;
     }
 
     .nav{
         width:40px;
         height:40px;
         font-size:1.2rem;
-    }
-
-    .hero h1{
-        font-size:1.8rem;
     }
 }
