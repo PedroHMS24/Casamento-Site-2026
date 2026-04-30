@@ -1,4 +1,4 @@
-const totalFotos = 500;
+const totalFotos = 700;
 
 const gallery =
 document.getElementById("gallery");
@@ -17,7 +17,7 @@ let fotoAtual = 0;
 async function tocarMusica(){
 
 try{
-music.volume=.25;
+music.volume=.35;
 await music.play();
 }catch(error){}
 
