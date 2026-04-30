@@ -1,34 +1,77 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Celebração dos Casamentos - 2026</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celebração dos Casamentos - 2026</title>
 
-  <!-- Fonte e Estilo -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Título -->
-  <h1>Celebração dos Casamentos - 2026</h1>
+    <!-- Hero -->
+    <section class="hero">
 
-  <!-- Galeria e botão de download geral -->
-  <main>
-    <div class="gallery" id="gallery"></div>
-    <div class="download-all">
-      <button onclick="baixarTudo()">📦 Baixar Todas</button>
+        <h1>Celebração dos Casamentos</h1>
+
+        <p class="subtitle">
+            Uma memória eterna de amor, fé e união
+        </p>
+
+        <span class="event-date">
+            30 de Abril de 2026
+        </span>
+
+    </section>
+
+    <!-- Contador -->
+    <section class="countdown-section">
+        <div id="countdown"></div>
+    </section>
+
+    <!-- Slideshow -->
+    <section class="slideshow-container">
+
+        <img id="slideshow-image" src="public/foto1.jpg" alt="Slideshow">
+
+    </section>
+
+    <!-- Galeria -->
+    <main>
+        <div class="gallery" id="gallery"></div>
+
+        <div class="download-all">
+            <button onclick="baixarTudo()">
+                📦 Baixar Todas
+            </button>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+
+        <span class="close" onclick="fecharModal()">
+            &times;
+        </span>
+
+        <button class="nav prev" onclick="fotoAnterior()">
+            ❮
+        </button>
+
+        <img id="imgModal" class="modal-content">
+
+        <button class="nav next" onclick="proximaFoto()">
+            ❯
+        </button>
+
     </div>
-  </main>
 
-  <!-- Modal para ampliar a imagem -->
-  <div id="modal" class="modal">
-    <span class="close" onclick="fecharModal()">&times;</span>
-    <img class="modal-content" id="imgModal" alt="Imagem ampliada">
-  </div>
+    <!-- Voltar topo -->
+    <button id="backToTop" onclick="voltarTopo()">
+        ↑
+    </button>
 
-  <!-- Scripts -->
-  <script src="script.js"></script>
+    <script src="script.js"></script>
+
 </body>
 </html>
