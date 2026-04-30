@@ -2,7 +2,6 @@
 
 :root{
     --vinho:#6a0f25;
-    --vinho-escuro:#420814;
     --dourado:#d4af37;
 }
 
@@ -15,28 +14,20 @@
 body{
     font-family:'Cinzel', serif;
     overflow-x:hidden;
+    min-height:100vh;
 
-    background:
-        linear-gradient(
-            rgba(255,250,246,.72),
-            rgba(255,250,246,.85)
-        ),
-        url("public/fundo-horizontal.png");
-
+    background-image:url("public/fundo-horizontal.png");
     background-size:cover;
     background-position:center;
     background-repeat:no-repeat;
     background-attachment:fixed;
 }
 
-/* fundo vertical */
-@media screen and (orientation: portrait){
+/* celular */
+@media screen and (orientation:portrait){
+
     body{
-        background:
-            linear-gradient(
-                rgba(255,250,246,.72),
-                rgba(255,250,246,.85)
-            ),
+        background-image:
             url("public/fundo-vertical.png");
 
         background-size:cover;
@@ -44,6 +35,7 @@ body{
         background-repeat:no-repeat;
         background-attachment:scroll;
     }
+
 }
 
 /* intro */
@@ -51,48 +43,29 @@ body{
     position:fixed;
     inset:0;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
     z-index:99999;
 
-    background:
-        radial-gradient(
-            circle,
-            rgba(255,255,255,.10),
-            rgba(0,0,0,.80)
-        ),
-        url("public/fundo-horizontal.png");
-
-    background-size:cover;
-    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 
     animation:introFade 4s forwards;
 }
 
-@media screen and (orientation: portrait){
-    .intro{
-        background:
-            radial-gradient(
-                circle,
-                rgba(255,255,255,.10),
-                rgba(0,0,0,.80)
-            ),
-            url("public/fundo-vertical.png");
-
-        background-size:cover;
-        background-position:center;
-    }
-}
-
-.intro-overlay{
+.intro-bg{
     position:absolute;
     inset:0;
-    backdrop-filter:blur(8px);
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.55),
+            rgba(0,0,0,.65)
+        );
+
+    backdrop-filter:blur(6px);
 }
 
-.intro-content{
+.intro-box{
     position:relative;
     z-index:2;
 
@@ -106,25 +79,29 @@ body{
         rgba(255,255,255,.08);
 
     border:
-        1px solid rgba(255,255,255,.15);
+        1px solid rgba(255,255,255,.20);
 
     backdrop-filter:blur(15px);
 
     animation:introZoom 2s ease;
 }
 
-.intro-label{
+.intro-subtitle{
     color:var(--dourado);
-    letter-spacing:6px;
+    letter-spacing:8px;
+    font-size:.9rem;
 }
 
-.intro-content h2{
+.intro-box h1{
     margin-top:20px;
-    font-size:clamp(2rem,5vw,4.5rem);
+
     color:white;
+
+    font-size:
+        clamp(2rem,5vw,4rem);
 }
 
-.intro-divider{
+.intro-line{
     width:220px;
     height:2px;
 
@@ -135,46 +112,54 @@ body{
     animation:lineGrow 2s ease;
 }
 
-.intro-content p{
+.intro-box p{
     color:white;
-    font-size:1.5rem;
+    font-size:1.2rem;
 }
 
 /* hero */
 .hero{
     padding:100px 20px 40px;
+
     display:flex;
     justify-content:center;
 }
 
 .hero-card{
     width:min(900px,90%);
+
     padding:40px;
 
-    border-radius:28px;
+    border-radius:30px;
 
     background:
-        rgba(255,255,255,.72);
+        rgba(255,255,255,.80);
 
     backdrop-filter:blur(10px);
 
     text-align:center;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.10);
 }
 
-.hero-label{
+.hero-subtitle{
     color:var(--dourado);
     letter-spacing:4px;
 }
 
-.hero-card h1{
+.hero-card h2{
     margin-top:20px;
+
     color:var(--vinho);
-    font-size:clamp(2rem,5vw,4rem);
+
+    font-size:
+        clamp(2rem,5vw,3.5rem);
 }
 
 .hero-card p{
     margin-top:20px;
-    color:#666;
+    color:#555;
 }
 
 /* carrossel */
@@ -188,12 +173,14 @@ body{
     gap:20px;
     width:max-content;
 
-    animation:carouselMove 700s linear infinite;
+    animation:
+        carouselMove 700s linear infinite;
 }
 
 .carousel-track img{
     height:420px;
     width:auto;
+
     max-width:650px;
 
     object-fit:contain;
@@ -201,7 +188,7 @@ body{
     border-radius:20px;
 
     box-shadow:
-        0 15px 30px rgba(0,0,0,.15);
+        0 15px 30px rgba(0,0,0,.18);
 
     cursor:pointer;
 }
@@ -215,6 +202,7 @@ body{
     padding:30px;
 
     display:grid;
+
     grid-template-columns:
         repeat(auto-fill,minmax(230px,1fr));
 
@@ -227,7 +215,7 @@ body{
     overflow:hidden;
 
     box-shadow:
-        0 12px 24px rgba(0,0,0,.08);
+        0 10px 25px rgba(0,0,0,.08);
 
     transition:.35s;
 }
@@ -240,8 +228,8 @@ body{
 .gallery-item img{
     width:100%;
     height:280px;
+
     object-fit:cover;
-    cursor:pointer;
 }
 
 .gallery-item a{
@@ -252,6 +240,7 @@ body{
 
 .download-btn{
     padding:12px 20px;
+
     border:none;
     border-radius:12px;
 
@@ -261,7 +250,7 @@ body{
     cursor:pointer;
 }
 
-/* download geral */
+/* baixar tudo */
 .download-section{
     text-align:center;
     margin:40px 0;
@@ -269,6 +258,7 @@ body{
 
 .download-section button{
     padding:16px 28px;
+
     border:none;
     border-radius:14px;
 
@@ -310,8 +300,8 @@ body{
     border-radius:50%;
 
     display:flex;
-    align-items:center;
     justify-content:center;
+    align-items:center;
 
     background:var(--vinho);
     color:white;
@@ -335,6 +325,7 @@ body{
         rgba(255,255,255,.15);
 
     color:white;
+
     font-size:1.8rem;
 
     cursor:pointer;
@@ -351,8 +342,8 @@ body{
 /* topo */
 #backToTop{
     position:fixed;
-    bottom:20px;
     right:20px;
+    bottom:20px;
 
     width:55px;
     height:55px;
@@ -379,7 +370,7 @@ body{
 @keyframes introZoom{
     from{
         opacity:0;
-        transform:scale(.9);
+        transform:scale(.92);
     }
     to{
         opacity:1;

@@ -4,19 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Celebração dos Casamentos - 2026</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- música automática -->
-    <audio
-        id="bgMusic"
-        autoplay
-        muted
-        loop
-        preload="auto"
-    >
+    <!-- áudio -->
+    <audio id="bgMusic" autoplay loop preload="auto">
         <source
             src="public/musica-de-fundo.mp3"
             type="audio/mpeg"
@@ -26,21 +19,21 @@
     <!-- intro -->
     <div id="intro" class="intro">
 
-        <div class="intro-overlay"></div>
+        <div class="intro-bg"></div>
 
-        <div class="intro-content">
+        <div class="intro-box">
 
-            <span class="intro-label">
+            <span class="intro-subtitle">
                 Álbum Oficial
             </span>
 
-            <h2>
+            <h1>
                 Celebração dos Casamentos
-            </h2>
+            </h1>
 
-            <div class="intro-divider"></div>
+            <div class="intro-line"></div>
 
-            <p>2026</p>
+            <p>30 de Abril de 2026</p>
 
         </div>
 
@@ -51,13 +44,13 @@
 
         <div class="hero-card">
 
-            <span class="hero-label">
+            <span class="hero-subtitle">
                 Memórias Eternizadas
             </span>
 
-            <h1>
+            <h2>
                 Celebração dos Casamentos
-            </h1>
+            </h2>
 
             <p>
                 Promessas, abraços e histórias
@@ -70,7 +63,9 @@
 
     <!-- carrossel -->
     <section class="carousel-section">
+
         <div id="carouselTrack" class="carousel-track"></div>
+
     </section>
 
     <!-- galeria -->
@@ -79,9 +74,11 @@
         <section id="gallery" class="gallery"></section>
 
         <div class="download-section">
+
             <button onclick="baixarTudo()">
                 Baixar Álbum Completo
             </button>
+
         </div>
 
     </main>
@@ -93,20 +90,32 @@
             &times;
         </span>
 
-        <button class="modal-nav prev" onclick="fotoAnterior(event)">
+        <button
+            class="modal-nav prev"
+            onclick="fotoAnterior(event)"
+        >
             ❮
         </button>
 
-        <img id="imgModal" class="modal-image">
+        <img
+            id="imgModal"
+            class="modal-image"
+        >
 
-        <button class="modal-nav next" onclick="proximaFoto(event)">
+        <button
+            class="modal-nav next"
+            onclick="proximaFoto(event)"
+        >
             ❯
         </button>
 
     </div>
 
     <!-- topo -->
-    <button id="backToTop" onclick="voltarTopo()">
+    <button
+        id="backToTop"
+        onclick="voltarTopo()"
+    >
         ↑
     </button>
 
