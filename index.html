@@ -4,26 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Celebração dos Casamentos - 2026</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- ÁUDIO -->
-    <audio id="bgMusic" loop preload="auto">
+    <!-- música automática -->
+    <audio
+        id="bgMusic"
+        autoplay
+        muted
+        loop
+        preload="auto"
+    >
         <source
             src="public/musica-de-fundo.mp3"
             type="audio/mpeg"
         >
     </audio>
 
-    <!-- INTRO -->
+    <!-- intro -->
     <div id="intro" class="intro">
 
         <div class="intro-overlay"></div>
 
         <div class="intro-content">
 
-            <span class="intro-top">
+            <span class="intro-label">
                 Álbum Oficial
             </span>
 
@@ -33,15 +40,13 @@
 
             <div class="intro-divider"></div>
 
-            <p>
-                2026
-            </p>
+            <p>2026</p>
 
         </div>
 
     </div>
 
-    <!-- HERO -->
+    <!-- hero -->
     <section class="hero">
 
         <div class="hero-card">
@@ -63,12 +68,12 @@
 
     </section>
 
-    <!-- CARROSSEL -->
+    <!-- carrossel -->
     <section class="carousel-section">
         <div id="carouselTrack" class="carousel-track"></div>
     </section>
 
-    <!-- GALERIA -->
+    <!-- galeria -->
     <main>
 
         <section id="gallery" class="gallery"></section>
@@ -81,7 +86,7 @@
 
     </main>
 
-    <!-- MODAL -->
+    <!-- modal -->
     <div id="modal" class="modal">
 
         <span class="close" onclick="fecharModal()">
@@ -100,6 +105,7 @@
 
     </div>
 
+    <!-- topo -->
     <button id="backToTop" onclick="voltarTopo()">
         ↑
     </button>
