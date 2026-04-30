@@ -12,7 +12,7 @@ body {
     min-height: 100vh;
     font-family: 'Cormorant Garamond', serif;
     color: #2f2f2f;
-    background: url("public/fundo") center center / cover no-repeat fixed;
+    background: url("public/fundo2.jpg") center center / cover no-repeat fixed;
     position: relative;
     overflow-x: hidden;
 }
