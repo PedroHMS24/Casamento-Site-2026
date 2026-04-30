@@ -2,9 +2,9 @@
 
 :root{
     --vinho:#6a0f25;
-    --vinho-escuro:#4a0918;
-    --dourado:#c9a227;
-    --texto:#2d2d2d;
+    --vinho-escuro:#420814;
+    --dourado:#d4af37;
+    --marfim:#fffaf6;
 }
 
 *{
@@ -19,8 +19,8 @@ body{
 
     background:
         linear-gradient(
-            rgba(255,250,248,.84),
-            rgba(255,250,248,.92)
+            rgba(255,250,246,.72),
+            rgba(255,250,246,.85)
         ),
         url("public/fundo-desktop.png");
 
@@ -30,46 +30,95 @@ body{
     background-attachment:fixed;
 }
 
-/* intro */
+/* INTRO */
 .intro{
     position:fixed;
     inset:0;
 
-    background:white;
-
     display:flex;
-    justify-content:center;
     align-items:center;
+    justify-content:center;
 
     z-index:99999;
 
-    animation:introFade 2s forwards;
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.15),
+            rgba(0,0,0,.75)
+        ),
+        url("public/fundo-desktop.png");
+
+    background-size:cover;
+    background-position:center;
+
+    animation:introFade 4s forwards;
+}
+
+.intro-overlay{
+    position:absolute;
+    inset:0;
+
+    backdrop-filter:blur(8px);
 }
 
 .intro-content{
+    position:relative;
+    z-index:2;
+
     text-align:center;
+
+    padding:60px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    border-radius:30px;
+
+    backdrop-filter:blur(15px);
+
+    animation:introZoom 2s ease;
+}
+
+.intro-top{
+    color:var(--dourado);
+    letter-spacing:6px;
+    font-size:.9rem;
 }
 
 .intro-content h2{
-    font-size:2rem;
-    color:var(--vinho);
+    margin-top:20px;
+
+    font-size:clamp(2rem,5vw,4.5rem);
+
+    color:white;
+
+    text-shadow:
+        0 0 20px rgba(0,0,0,.35);
 }
 
-.intro-line{
-    width:180px;
+.intro-divider{
+    width:220px;
     height:2px;
 
-    margin:20px auto;
+    margin:25px auto;
 
     background:var(--dourado);
 
-    animation:lineGrow 1.5s ease;
+    animation:lineGrow 2s ease;
 }
 
-/* hero */
+.intro-content p{
+    color:white;
+    font-size:1.5rem;
+}
+
+/* HERO */
 .hero{
     padding:100px 20px 40px;
-
     display:flex;
     justify-content:center;
 }
@@ -78,15 +127,17 @@ body{
     width:min(900px,90%);
     padding:40px;
 
-    background:rgba(255,255,255,.72);
-    backdrop-filter:blur(12px);
-
     border-radius:28px;
+
+    background:
+        rgba(255,255,255,.72);
+
+    backdrop-filter:blur(10px);
+
+    text-align:center;
 
     box-shadow:
         0 20px 40px rgba(0,0,0,.08);
-
-    text-align:center;
 }
 
 .hero-label{
@@ -95,47 +146,21 @@ body{
 }
 
 .hero-card h1{
-    margin-top:15px;
-    font-size:clamp(2rem,5vw,4rem);
+    margin-top:20px;
     color:var(--vinho);
+
+    font-size:clamp(2rem,5vw,4rem);
 }
 
 .hero-card p{
     margin-top:20px;
     color:#666;
-    line-height:1.8;
 }
 
-/* music */
-.music-button{
-    position:fixed;
-    top:20px;
-    left:20px;
-
-    width:55px;
-    height:55px;
-
-    border:none;
-    border-radius:50%;
-
-    background:var(--vinho);
-
-    color:white;
-    font-size:1.4rem;
-
-    cursor:pointer;
-
-    z-index:5000;
-}
-
-.music-button.playing{
-    animation:pulseMusic 2s infinite;
-}
-
-/* carousel */
+/* CARROSSEL */
 .carousel-section{
     overflow:hidden;
-    padding:25px 0;
+    padding:30px 0;
 }
 
 .carousel-track{
@@ -143,22 +168,26 @@ body{
     gap:20px;
     width:max-content;
 
-    animation:carouselMove 600s linear infinite;
+    animation:carouselMove 700s linear infinite;
 }
 
 .carousel-track img{
     height:420px;
     width:auto;
+
     max-width:650px;
 
     object-fit:contain;
 
     border-radius:20px;
 
+    box-shadow:
+        0 15px 30px rgba(0,0,0,.15);
+
     cursor:pointer;
 }
 
-/* gallery */
+/* GALERIA */
 .gallery{
     width:100%;
     max-width:1400px;
@@ -177,12 +206,21 @@ body{
     background:white;
     border-radius:20px;
     overflow:hidden;
+
+    box-shadow:
+        0 12px 24px rgba(0,0,0,.08);
+
+    transition:.35s;
+}
+
+.gallery-item:hover{
+    transform:
+        translateY(-8px);
 }
 
 .gallery-item img{
     width:100%;
     height:280px;
-
     object-fit:cover;
     cursor:pointer;
 }
@@ -194,17 +232,18 @@ body{
 }
 
 .download-btn{
-    padding:12px 18px;
+    padding:12px 20px;
+
     border:none;
     border-radius:12px;
 
     background:var(--vinho);
-
     color:white;
+
     cursor:pointer;
 }
 
-/* geral */
+/* DOWNLOAD GERAL */
 .download-section{
     text-align:center;
     margin:40px 0;
@@ -217,18 +256,20 @@ body{
     border-radius:14px;
 
     background:var(--dourado);
-
     color:white;
+
     cursor:pointer;
 }
 
-/* modal */
+/* MODAL */
 .modal{
     display:none;
     position:fixed;
     inset:0;
 
-    background:rgba(0,0,0,.94);
+    background:
+        rgba(0,0,0,.94);
+
     z-index:9999;
 }
 
@@ -256,7 +297,6 @@ body{
     justify-content:center;
 
     background:var(--vinho);
-
     color:white;
 
     cursor:pointer;
@@ -274,7 +314,8 @@ body{
     border:none;
     border-radius:50%;
 
-    background:rgba(255,255,255,.15);
+    background:
+        rgba(255,255,255,.15);
 
     color:white;
     font-size:1.8rem;
@@ -290,7 +331,7 @@ body{
     right:20px;
 }
 
-/* topo */
+/* TOPO */
 #backToTop{
     position:fixed;
     bottom:20px;
@@ -303,50 +344,38 @@ body{
     border-radius:50%;
 
     background:var(--vinho);
-
     color:white;
 
     cursor:pointer;
 }
 
-/* animações */
+/* ANIMAÇÕES */
 @keyframes introFade{
     0%{opacity:1;}
-    80%{opacity:1;}
+    85%{opacity:1;}
     100%{
         opacity:0;
         visibility:hidden;
     }
 }
 
-@keyframes lineGrow{
-    from{width:0;}
-    to{width:180px;}
+@keyframes introZoom{
+    from{
+        opacity:0;
+        transform:scale(.9);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
 }
 
-@keyframes pulseMusic{
-    0%{transform:scale(1);}
-    50%{transform:scale(1.08);}
-    100%{transform:scale(1);}
+@keyframes lineGrow{
+    from{width:0;}
+    to{width:220px;}
 }
 
 @keyframes carouselMove{
     from{transform:translateX(0);}
     to{transform:translateX(-50%);}
-}
-
-@media(max-width:700px){
-
-    .gallery{
-        grid-template-columns:
-            repeat(2,1fr);
-    }
-
-    .carousel-track img{
-        height:220px;
-    }
-
-    .gallery-item img{
-        height:170px;
-    }
 }

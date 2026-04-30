@@ -7,26 +7,40 @@ const imagens = [];
 
 let fotoAtual = 0;
 
-/* gerar imagens */
+/* música começa imediatamente */
+const music = document.getElementById("bgMusic");
+
+music.volume = 0.18;
+
+window.addEventListener("load", async () => {
+    try{
+        await music.play();
+    }catch(error){
+        console.log("Autoplay bloqueado.");
+    }
+});
+
+/* gerar fotos */
 for(let i = 1; i <= totalFotos; i++){
 
     const nome = `foto${i}.jpg`;
 
     imagens.push(nome);
 
+    /* carrossel */
     const carouselImg = document.createElement("img");
     carouselImg.src = `public/${nome}`;
     carouselImg.onclick = () => abrirModal(i - 1);
 
     carouselTrack.appendChild(carouselImg);
 
+    /* galeria */
     const item = document.createElement("div");
     item.className = "gallery-item";
 
     item.innerHTML = `
         <img
             src="public/${nome}"
-            alt="Foto ${i}"
             loading="lazy"
             onclick="abrirModal(${i - 1})"
         >
@@ -41,10 +55,11 @@ for(let i = 1; i <= totalFotos; i++){
     gallery.appendChild(item);
 }
 
-/* duplicar carrossel */
+/* duplicação carrossel */
 for(let i = 1; i <= totalFotos; i++){
 
     const img = document.createElement("img");
+
     img.src = `public/foto${i}.jpg`;
 
     img.onclick = () => abrirModal(i - 1);
@@ -52,41 +67,13 @@ for(let i = 1; i <= totalFotos; i++){
     carouselTrack.appendChild(img);
 }
 
-/* música */
-const music = document.getElementById("bgMusic");
-const musicButton = document.getElementById("musicButton");
-
-music.volume = 0.18;
-
-/* toca imediatamente quando intro acabar */
-setTimeout(async () => {
-    try{
-        await music.play();
-        musicButton.classList.add("playing");
-    }catch(error){
-        console.log("Autoplay bloqueado.");
-    }
-}, 1900);
-
-/* botão música */
-function toggleMusic(){
-
-    if(music.paused){
-
-        music.play();
-        musicButton.classList.add("playing");
-
-    }else{
-
-        music.pause();
-        musicButton.classList.remove("playing");
-    }
-}
-
 /* modal */
 function abrirModal(index){
     fotoAtual = index;
-    document.getElementById("modal").style.display = "block";
+
+    document.getElementById("modal").style.display =
+        "block";
+
     atualizarModal();
 }
 
@@ -96,7 +83,8 @@ function atualizarModal(){
 }
 
 function fecharModal(){
-    document.getElementById("modal").style.display = "none";
+    document.getElementById("modal").style.display =
+        "none";
 }
 
 function proximaFoto(event){
@@ -139,19 +127,21 @@ document.addEventListener("keydown", function(event){
     }
 });
 
-/* fechar clicando fora */
+/* fechar fora */
 window.onclick = function(event){
 
-    const modal = document.getElementById("modal");
+    const modal =
+        document.getElementById("modal");
 
     if(event.target === modal){
         fecharModal();
     }
 };
 
-/* download geral */
+/* baixar tudo */
 function baixarTudo(){
-    window.location.href = "public/fotos.rar";
+    window.location.href =
+        "public/fotos.rar";
 }
 
 /* topo */

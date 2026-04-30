@@ -8,12 +8,37 @@
 </head>
 <body>
 
+    <!-- ÁUDIO -->
+    <audio id="bgMusic" loop preload="auto">
+        <source
+            src="public/musica-de-fundo.mp3"
+            type="audio/mpeg"
+        >
+    </audio>
+
     <!-- INTRO -->
     <div id="intro" class="intro">
+
+        <div class="intro-overlay"></div>
+
         <div class="intro-content">
-            <h2>Celebrando o Amor</h2>
-            <div class="intro-line"></div>
+
+            <span class="intro-top">
+                Álbum Oficial
+            </span>
+
+            <h2>
+                Celebração dos Casamentos
+            </h2>
+
+            <div class="intro-divider"></div>
+
+            <p>
+                2026
+            </p>
+
         </div>
+
     </div>
 
     <!-- HERO -->
@@ -22,7 +47,7 @@
         <div class="hero-card">
 
             <span class="hero-label">
-                Álbum Oficial
+                Memórias Eternizadas
             </span>
 
             <h1>
@@ -30,29 +55,13 @@
             </h1>
 
             <p>
-                Memórias eternizadas em promessas,
-                abraços e histórias de amor.
+                Promessas, abraços e histórias
+                guardadas para sempre.
             </p>
 
         </div>
 
     </section>
-
-    <!-- PLAYER -->
-    <button id="musicButton" class="music-button" onclick="toggleMusic()">
-        ♫
-    </button>
-
-    <audio
-        id="bgMusic"
-        loop
-        preload="auto"
-    >
-        <source
-            src="public/musica-de-fundo.mp3"
-            type="audio/mpeg"
-        >
-    </audio>
 
     <!-- CARROSSEL -->
     <section class="carousel-section">
@@ -91,7 +100,6 @@
 
     </div>
 
-    <!-- TOPO -->
     <button id="backToTop" onclick="voltarTopo()">
         ↑
     </button>
