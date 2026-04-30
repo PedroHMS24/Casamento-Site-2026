@@ -13,7 +13,7 @@ const imagens = [];
 
 let fotoAtual = 0;
 
-/* tocar imediatamente */
+/* música */
 window.addEventListener(
     "DOMContentLoaded",
     async ()=>{
@@ -21,13 +21,11 @@ window.addEventListener(
         try{
             music.currentTime=0;
             music.volume=.25;
-
             await music.play();
         }catch(error){}
     }
 );
 
-/* fallback */
 document.addEventListener(
     "pointerdown",
     async ()=>{
@@ -50,6 +48,7 @@ for(let i=1;i<=totalFotos;i++){
 
     imagens.push(nome);
 
+    /* carrossel */
     const img=
     document.createElement("img");
 
@@ -60,6 +59,7 @@ for(let i=1;i<=totalFotos;i++){
 
     carouselTrack.appendChild(img);
 
+    /* galeria */
     const item=
     document.createElement("div");
 
@@ -72,6 +72,14 @@ for(let i=1;i<=totalFotos;i++){
             loading="lazy"
             onclick="abrirModal(${i-1})"
         >
+
+        <a
+            href="./public/${nome}"
+            download
+            class="photo-download"
+        >
+            Baixar
+        </a>
     `;
 
     gallery.appendChild(item);
@@ -102,10 +110,16 @@ function abrirModal(index){
 
 function atualizarModal(){
 
+    const src=
+    `./public/${imagens[fotoAtual]}`;
+
     document.getElementById(
         "imgModal"
-    ).src=
-    `./public/${imagens[fotoAtual]}`;
+    ).src=src;
+
+    document.getElementById(
+        "downloadCurrent"
+    ).href=src;
 }
 
 function fecharModal(){
@@ -145,6 +159,32 @@ function fotoAnterior(e){
 
     atualizarModal();
 }
+
+/* teclado */
+document.addEventListener(
+    "keydown",
+    function(e){
+
+        if(
+            e.key==="ArrowRight"
+        ){
+            proximaFoto(e);
+        }
+
+        if(
+            e.key==="ArrowLeft"
+        ){
+            fotoAnterior(e);
+        }
+
+        if(
+            e.key==="Escape"
+        ){
+            fecharModal();
+        }
+
+    }
+);
 
 function baixarTudo(){
 

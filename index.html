@@ -16,7 +16,6 @@
 <div id="intro" class="intro">
 
     <div class="intro-background"></div>
-
     <div class="particles"></div>
 
     <div class="intro-content">
@@ -31,9 +30,7 @@
 
         <div class="intro-divider"></div>
 
-        <p>
-            30 de Abril de 2026
-        </p>
+        <p>30 de Abril de 2026</p>
 
     </div>
 
@@ -53,8 +50,7 @@
         </h2>
 
         <p>
-            Um álbum para eternizar momentos,
-            promessas e histórias de amor.
+            Um álbum para eternizar momentos.
         </p>
 
     </div>
@@ -80,19 +76,27 @@
 <!-- MODAL -->
 <div id="modal" class="modal">
 
-    <span class="close" onclick="fecharModal()">
-        ×
-    </span>
+    <button class="close" onclick="fecharModal()">
+        ✕
+    </button>
 
-    <button class="prev" onclick="fotoAnterior(event)">
+    <button class="modal-nav prev" onclick="fotoAnterior(event)">
         ❮
     </button>
 
     <img id="imgModal" class="modal-image">
 
-    <button class="next" onclick="proximaFoto(event)">
+    <button class="modal-nav next" onclick="proximaFoto(event)">
         ❯
     </button>
+
+    <a
+        id="downloadCurrent"
+        class="download-current"
+        download
+    >
+        Baixar Foto
+    </a>
 
 </div>
 
