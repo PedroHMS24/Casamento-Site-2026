@@ -1,384 +1,346 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap');
 
-/* Reset */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-/* Corpo */
-body {
-    min-height: 100vh;
-    font-family: 'Cinzel', serif;
-    color: #f8f4ef;
-
-    background:
-        url("public/fundo.png") center center / cover no-repeat fixed;
-
-    position: relative;
-    overflow-x: hidden;
-}
-
-/* Overlay vinho */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
+/* BODY */
+body{
+    min-height:100vh;
+    font-family:'Cinzel', serif;
+    color:#2d2d2d;
 
     background:
         linear-gradient(
-            to bottom,
-            rgba(90, 0, 15, 0.72),
-            rgba(122, 0, 25, 0.62)
-        );
+            rgba(255,248,245,0.88),
+            rgba(255,248,245,0.88)
+        ),
+        url("public/fundo.png");
 
-    z-index: -1;
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    overflow-x:hidden;
 }
 
-/* Título inspirado no convite */
-h1 {
-    width: fit-content;
-    max-width: 95%;
+/* TÍTULO */
+h1{
+    width:fit-content;
+    max-width:90%;
 
-    margin: 2rem auto 3rem auto;
-    padding: 1.4rem 2.5rem;
+    margin:40px auto 50px auto;
+    padding:20px 40px;
 
-    text-align: center;
+    text-align:center;
+    line-height:1.2;
 
-    font-size: clamp(2rem, 5vw, 4.5rem);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: 1px;
+    font-size:clamp(2rem,4vw,4rem);
+    font-weight:700;
 
-    color: #ffffff;
+    color:#6a0f25;
 
-    text-shadow:
-        0 2px 4px rgba(0,0,0,.6),
-        0 4px 10px rgba(0,0,0,.5);
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(10px);
 
-    position: relative;
+    border:1px solid rgba(212,175,55,.15);
 
-    animation: titleEntrance 1.2s ease;
-}
-
-/* Subdetalhe dourado */
-h1::before {
-    content: "✦ 2026 ✦";
-    display: block;
-
-    font-size: 1.1rem;
-    font-weight: 600;
-
-    color: #D4AF37;
-
-    margin-bottom: 10px;
-
-    text-shadow:
-        0 0 8px rgba(212,175,55,.5);
-}
-
-/* Alianças decorativas */
-h1::after {
-    content: "💍 💍";
-    display: block;
-
-    margin-top: 15px;
-    font-size: 1.6rem;
-
-    animation: pulseGold 2s infinite ease-in-out;
-}
-
-/* Área principal */
-main {
-    width: 100%;
-    padding-bottom: 40px;
-}
-
-/* Galeria */
-.gallery {
-    width: 100%;
-    max-width: 1400px;
-
-    margin: auto;
-    padding: 20px;
-
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 22px;
-}
-
-/* Card */
-.gallery-item {
-    background: rgba(122, 0, 25, 0.82);
-
-    border: 1px solid rgba(212,175,55,.18);
-
-    border-radius: 20px;
-    overflow: hidden;
+    border-radius:18px;
 
     box-shadow:
-        0 12px 30px rgba(0,0,0,.25);
+        0 12px 35px rgba(0,0,0,.08);
 
-    transition:
-        transform .35s ease,
-        box-shadow .35s ease;
-
-    animation: cardReveal .8s ease forwards;
-    opacity: 0;
+    animation:titleFade 1.1s ease;
 }
 
-/* Hover card */
-.gallery-item:hover {
-    transform: translateY(-8px);
+/* ORNAMENTO */
+h1::after{
+    content:"✦ ✦ ✦";
+    display:block;
+    margin-top:14px;
+
+    font-size:.9rem;
+    letter-spacing:8px;
+
+    color:#c9a227;
+}
+
+/* MAIN */
+main{
+    width:100%;
+    padding-bottom:50px;
+}
+
+/* GALERIA */
+.gallery{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+
+    padding:20px;
+
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fill,minmax(220px,1fr));
+
+    gap:28px;
+}
+
+/* CARD */
+.gallery-item{
+    background:#ffffff;
+
+    border-radius:18px;
+    overflow:hidden;
 
     box-shadow:
-        0 18px 40px rgba(0,0,0,.35),
-        0 0 20px rgba(212,175,55,.15);
+        0 10px 25px rgba(0,0,0,.08);
+
+    transition:.35s ease;
+
+    opacity:0;
+    animation:fadeUp .7s ease forwards;
 }
 
-/* Imagem */
-.gallery-item img {
-    width: 100%;
-    height: 230px;
+/* HOVER CARD */
+.gallery-item:hover{
+    transform:translateY(-8px);
 
-    object-fit: cover;
-    display: block;
-
-    cursor: pointer;
-
-    transition:
-        transform .4s ease,
-        filter .4s ease;
+    box-shadow:
+        0 20px 35px rgba(0,0,0,.12);
 }
 
-/* Hover imagem */
-.gallery-item:hover img {
-    transform: scale(1.05);
-    filter: brightness(1.08);
+/* IMAGEM */
+.gallery-item img{
+    width:100%;
+    height:260px;
+
+    object-fit:cover;
+
+    display:block;
+    cursor:pointer;
+
+    transition:.4s ease;
 }
 
-/* Botão baixar */
-.download-btn {
-    margin: 12px auto;
-    padding: 12px 18px;
+/* HOVER IMAGEM */
+.gallery-item:hover img{
+    transform:scale(1.04);
+}
 
-    border: 1px solid rgba(212,175,55,.25);
-    border-radius: 12px;
+/* ÁREA BOTÃO */
+.gallery-item a{
+    display:flex;
+    justify-content:center;
+
+    padding:15px;
+}
+
+/* BOTÃO */
+.download-btn{
+    padding:12px 20px;
+
+    border:none;
+    border-radius:12px;
 
     background:
         linear-gradient(
             135deg,
-            #A1122F,
-            #7A0019
+            #8d1734,
+            #6a0f25
         );
 
-    color: white;
+    color:white;
 
-    font-family: 'Cinzel', serif;
-    font-size: .8rem;
-    font-weight: 600;
+    font-family:'Cinzel', serif;
+    font-size:.75rem;
+    font-weight:600;
 
-    cursor: pointer;
+    cursor:pointer;
 
-    transition: .3s ease;
+    transition:.3s ease;
 }
 
-.download-btn::before {
-    content: "⬇ ";
-}
-
-.download-btn:hover {
-    transform: scale(1.05);
+/* HOVER BOTÃO */
+.download-btn:hover{
+    transform:scale(1.04);
 
     box-shadow:
-        0 10px 20px rgba(212,175,55,.25);
+        0 10px 18px rgba(106,15,37,.25);
 }
 
-/* Botão baixar tudo */
-.download-all {
-    text-align: center;
-    margin: 2.5rem 0;
+/* BAIXAR TODAS */
+.download-all{
+    text-align:center;
+    margin-top:30px;
 }
 
-.download-all button {
-    padding: 15px 28px;
+.download-all button{
+    padding:16px 28px;
 
-    border: none;
-    border-radius: 16px;
+    border:none;
+    border-radius:14px;
 
     background:
         linear-gradient(
             135deg,
-            #D4AF37,
-            #B8860B
+            #c9a227,
+            #a57f10
         );
 
-    color: #7A0019;
+    color:white;
 
-    font-family: 'Cinzel', serif;
-    font-size: .9rem;
-    font-weight: 700;
+    font-family:'Cinzel', serif;
+    font-size:.85rem;
+    font-weight:600;
 
-    cursor: pointer;
+    cursor:pointer;
 
-    transition: .3s ease;
+    transition:.3s ease;
 }
 
-.download-all button:hover {
-    transform: translateY(-4px);
+.download-all button:hover{
+    transform:translateY(-4px);
 
     box-shadow:
-        0 14px 25px rgba(212,175,55,.28);
+        0 12px 22px rgba(201,162,39,.25);
 }
 
-/* Modal */
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
 
-    background: rgba(0,0,0,.92);
+    background:rgba(0,0,0,.92);
 
-    z-index: 9999;
-    padding: 20px;
+    z-index:9999;
 
-    animation: fadeModal .3s ease;
+    padding:20px;
+
+    animation:fadeModal .25s ease;
 }
 
-/* Imagem modal */
-.modal-content {
-    display: block;
-    margin: auto;
+/* IMAGEM MODAL */
+.modal-content{
+    display:block;
+    margin:auto;
 
-    max-width: 92%;
-    max-height: 88vh;
+    max-width:92%;
+    max-height:90vh;
 
-    border-radius: 18px;
+    border-radius:14px;
 
-    animation: zoomIn .35s ease;
+    animation:zoomIn .35s ease;
 }
 
-/* Botão fechar */
-.close {
-    position: fixed;
-    top: 18px;
-    right: 18px;
+/* FECHAR */
+.close{
+    position:fixed;
+    top:20px;
+    right:20px;
 
-    width: 44px;
-    height: 44px;
+    width:44px;
+    height:44px;
 
-    border-radius: 50%;
+    border-radius:50%;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 
-    background: rgba(122,0,25,.88);
+    background:#6a0f25;
+    color:white;
 
-    color: white;
-    font-size: 1.5rem;
+    font-size:1.4rem;
 
-    cursor: pointer;
+    cursor:pointer;
 
-    transition: .3s ease;
+    transition:.3s ease;
 }
 
-.close:hover {
-    background: rgba(180,20,20,.85);
-    transform: scale(1.08);
+.close:hover{
+    transform:scale(1.08);
+    background:#8d1734;
 }
 
-/* Corações dourados */
-.heart {
-    position: fixed;
-    color: rgba(212,175,55,.72);
-
-    animation: heartFall linear forwards;
-}
-
-/* Animações */
-@keyframes titleEntrance {
-    from {
-        opacity: 0;
-        transform: translateY(-35px);
+/* ANIMAÇÕES */
+@keyframes titleFade{
+    from{
+        opacity:0;
+        transform:translateY(-25px);
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    to{
+        opacity:1;
+        transform:translateY(0);
     }
 }
 
-@keyframes cardReveal {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes zoomIn {
-    from {
-        opacity: 0;
-        transform: scale(.75);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
+    to{
+        opacity:1;
+        transform:translateY(0);
     }
 }
 
-@keyframes fadeModal {
-    from { opacity: 0; }
-    to { opacity: 1; }
+@keyframes fadeModal{
+    from{opacity:0;}
+    to{opacity:1;}
 }
 
-@keyframes pulseGold {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-    100% { transform: scale(1); }
-}
-
-@keyframes heartFall {
-    to {
-        transform: translateY(100vh);
-        opacity: 0;
+@keyframes zoomIn{
+    from{
+        opacity:0;
+        transform:scale(.85);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
     }
 }
 
-/* Mobile */
-@media (max-width: 600px) {
-    body {
-        background-attachment: scroll;
+/* MOBILE */
+@media(max-width:700px){
+
+    body{
+        background-attachment:scroll;
     }
 
-    h1 {
-        width: 92%;
-        font-size: 1.6rem;
-        padding: 1rem;
+    h1{
+        width:92%;
+        padding:18px;
+        font-size:1.6rem;
     }
 
-    .gallery {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-        padding: 14px;
+    .gallery{
+        grid-template-columns:
+            repeat(2,1fr);
+
+        gap:16px;
+        padding:16px;
     }
 
-    .gallery-item img {
-        height: 150px;
+    .gallery-item img{
+        height:160px;
     }
 
-    .download-btn,
-    .download-all button {
-        width: 90%;
+    .download-btn{
+        width:100%;
+        font-size:.7rem;
     }
 
-    .close {
-        width: 38px;
-        height: 38px;
-        font-size: 1.2rem;
+    .download-all button{
+        width:90%;
+    }
+
+    .close{
+        width:38px;
+        height:38px;
     }
 }
