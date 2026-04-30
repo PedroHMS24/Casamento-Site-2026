@@ -14,19 +14,14 @@ for(let i = 1; i <= totalFotos; i++){
 
     imagens.push(nome);
 
-    /* carrossel */
     const carouselImg = document.createElement("img");
     carouselImg.src = `public/${nome}`;
-
     carouselImg.onclick = () => abrirModal(i - 1);
 
     carouselTrack.appendChild(carouselImg);
 
-    /* galeria */
     const item = document.createElement("div");
     item.className = "gallery-item";
-
-    item.style.animationDelay = `${i * 0.02}s`;
 
     item.innerHTML = `
         <img
@@ -46,7 +41,7 @@ for(let i = 1; i <= totalFotos; i++){
     gallery.appendChild(item);
 }
 
-/* duplicação do carrossel */
+/* duplicar carrossel */
 for(let i = 1; i <= totalFotos; i++){
 
     const img = document.createElement("img");
@@ -57,12 +52,41 @@ for(let i = 1; i <= totalFotos; i++){
     carouselTrack.appendChild(img);
 }
 
+/* música */
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
+
+music.volume = 0.18;
+
+/* toca imediatamente quando intro acabar */
+setTimeout(async () => {
+    try{
+        await music.play();
+        musicButton.classList.add("playing");
+    }catch(error){
+        console.log("Autoplay bloqueado.");
+    }
+}, 1900);
+
+/* botão música */
+function toggleMusic(){
+
+    if(music.paused){
+
+        music.play();
+        musicButton.classList.add("playing");
+
+    }else{
+
+        music.pause();
+        musicButton.classList.remove("playing");
+    }
+}
+
 /* modal */
 function abrirModal(index){
     fotoAtual = index;
-
     document.getElementById("modal").style.display = "block";
-
     atualizarModal();
 }
 
@@ -99,26 +123,6 @@ function fotoAnterior(event){
     atualizarModal();
 }
 
-/* música */
-const music = document.getElementById("bgMusic");
-const musicButton = document.getElementById("musicButton");
-
-music.volume = 0.25;
-
-function toggleMusic(){
-
-    if(music.paused){
-
-        music.play();
-        musicButton.classList.add("playing");
-
-    }else{
-
-        music.pause();
-        musicButton.classList.remove("playing");
-    }
-}
-
 /* teclado */
 document.addEventListener("keydown", function(event){
 
@@ -135,7 +139,7 @@ document.addEventListener("keydown", function(event){
     }
 });
 
-/* clicar fora fecha */
+/* fechar clicando fora */
 window.onclick = function(event){
 
     const modal = document.getElementById("modal");
@@ -145,7 +149,7 @@ window.onclick = function(event){
     }
 };
 
-/* baixar tudo */
+/* download geral */
 function baixarTudo(){
     window.location.href = "public/fotos.rar";
 }

@@ -4,7 +4,6 @@
     --vinho:#6a0f25;
     --vinho-escuro:#4a0918;
     --dourado:#c9a227;
-    --branco:#ffffff;
     --texto:#2d2d2d;
 }
 
@@ -14,20 +13,14 @@
     box-sizing:border-box;
 }
 
-html{
-    scroll-behavior:smooth;
-}
-
-/* BODY */
 body{
     font-family:'Cinzel', serif;
-    color:var(--texto);
     overflow-x:hidden;
 
     background:
         linear-gradient(
-            rgba(255,250,248,.82),
-            rgba(255,250,248,.90)
+            rgba(255,250,248,.84),
+            rgba(255,250,248,.92)
         ),
         url("public/fundo-desktop.png");
 
@@ -37,48 +30,20 @@ body{
     background-attachment:fixed;
 }
 
-/* MOBILE */
-@media screen and (max-width:768px) and (orientation:portrait){
-    body{
-        background:
-            linear-gradient(
-                rgba(255,250,248,.84),
-                rgba(255,250,248,.90)
-            ),
-            url("public/fundo-mobile.png");
-
-        background-size:cover;
-        background-position:center;
-        background-attachment:scroll;
-    }
-}
-
-/* LANDSCAPE */
-@media screen and (orientation:landscape){
-    body{
-        background:
-            linear-gradient(
-                rgba(255,250,248,.84),
-                rgba(255,250,248,.90)
-            ),
-            url("public/fundo-landscape.png");
-    }
-}
-
-/* INTRO */
+/* intro */
 .intro{
     position:fixed;
     inset:0;
 
-    background:var(--branco);
+    background:white;
 
     display:flex;
-    align-items:center;
     justify-content:center;
+    align-items:center;
 
     z-index:99999;
 
-    animation:introFade 3s forwards;
+    animation:introFade 2s forwards;
 }
 
 .intro-content{
@@ -98,10 +63,10 @@ body{
 
     background:var(--dourado);
 
-    animation:lineGrow 2s ease;
+    animation:lineGrow 1.5s ease;
 }
 
-/* HERO */
+/* hero */
 .hero{
     padding:100px 20px 40px;
 
@@ -111,35 +76,28 @@ body{
 
 .hero-card{
     width:min(900px,90%);
-
     padding:40px;
-
-    border-radius:28px;
 
     background:rgba(255,255,255,.72);
     backdrop-filter:blur(12px);
+
+    border-radius:28px;
 
     box-shadow:
         0 20px 40px rgba(0,0,0,.08);
 
     text-align:center;
-
-    animation:fadeUp 1s ease;
 }
 
 .hero-label{
     color:var(--dourado);
     letter-spacing:4px;
-    font-size:.85rem;
 }
 
 .hero-card h1{
     margin-top:15px;
-
     font-size:clamp(2rem,5vw,4rem);
     color:var(--vinho);
-
-    animation:titleFloat 6s infinite;
 }
 
 .hero-card p{
@@ -148,7 +106,7 @@ body{
     line-height:1.8;
 }
 
-/* MÚSICA */
+/* music */
 .music-button{
     position:fixed;
     top:20px;
@@ -160,12 +118,7 @@ body{
     border:none;
     border-radius:50%;
 
-    background:
-        linear-gradient(
-            135deg,
-            var(--vinho),
-            var(--vinho-escuro)
-        );
+    background:var(--vinho);
 
     color:white;
     font-size:1.4rem;
@@ -179,7 +132,7 @@ body{
     animation:pulseMusic 2s infinite;
 }
 
-/* CARROSSEL */
+/* carousel */
 .carousel-section{
     overflow:hidden;
     padding:25px 0;
@@ -190,32 +143,22 @@ body{
     gap:20px;
     width:max-content;
 
-    animation:carouselMove 220s linear infinite;
+    animation:carouselMove 600s linear infinite;
 }
 
 .carousel-track img{
     height:420px;
     width:auto;
-
     max-width:650px;
 
     object-fit:contain;
 
-    border-radius:22px;
-
-    box-shadow:
-        0 20px 40px rgba(0,0,0,.12);
+    border-radius:20px;
 
     cursor:pointer;
-
-    transition:.35s ease;
 }
 
-.carousel-track img:hover{
-    transform:scale(1.03);
-}
-
-/* GALERIA */
+/* gallery */
 .gallery{
     width:100%;
     max-width:1400px;
@@ -230,36 +173,20 @@ body{
     gap:25px;
 }
 
-/* CARD */
 .gallery-item{
     background:white;
-    border-radius:22px;
+    border-radius:20px;
     overflow:hidden;
-
-    box-shadow:
-        0 12px 25px rgba(0,0,0,.08);
-
-    opacity:0;
-
-    animation:cardReveal .8s ease forwards;
-
-    transition:.35s ease;
-}
-
-.gallery-item:hover{
-    transform:
-        translateY(-8px)
-        scale(1.02);
 }
 
 .gallery-item img{
     width:100%;
     height:280px;
+
     object-fit:cover;
     cursor:pointer;
 }
 
-/* BOTÃO CARD */
 .gallery-item a{
     display:flex;
     justify-content:center;
@@ -268,25 +195,16 @@ body{
 
 .download-btn{
     padding:12px 18px;
-
     border:none;
     border-radius:12px;
 
-    background:
-        linear-gradient(
-            135deg,
-            var(--vinho),
-            var(--vinho-escuro)
-        );
+    background:var(--vinho);
 
     color:white;
-
-    font-family:'Cinzel', serif;
-
     cursor:pointer;
 }
 
-/* DOWNLOAD GERAL */
+/* geral */
 .download-section{
     text-align:center;
     margin:40px 0;
@@ -298,30 +216,20 @@ body{
     border:none;
     border-radius:14px;
 
-    background:
-        linear-gradient(
-            135deg,
-            var(--dourado),
-            #a57f10
-        );
+    background:var(--dourado);
 
     color:white;
-    font-family:'Cinzel', serif;
-
     cursor:pointer;
 }
 
-/* MODAL */
+/* modal */
 .modal{
     display:none;
     position:fixed;
     inset:0;
 
     background:rgba(0,0,0,.94);
-
     z-index:9999;
-
-    animation:fadeModal .3s ease;
 }
 
 .modal-image{
@@ -331,10 +239,6 @@ body{
 
     max-width:90%;
     max-height:85vh;
-
-    border-radius:20px;
-
-    animation:zoomModal .35s ease;
 }
 
 .close{
@@ -352,12 +256,12 @@ body{
     justify-content:center;
 
     background:var(--vinho);
+
     color:white;
 
     cursor:pointer;
 }
 
-/* NAV */
 .modal-nav{
     position:absolute;
     top:50%;
@@ -371,8 +275,8 @@ body{
     border-radius:50%;
 
     background:rgba(255,255,255,.15);
-    color:white;
 
+    color:white;
     font-size:1.8rem;
 
     cursor:pointer;
@@ -386,7 +290,7 @@ body{
     right:20px;
 }
 
-/* TOPO */
+/* topo */
 #backToTop{
     position:fixed;
     bottom:20px;
@@ -399,15 +303,16 @@ body{
     border-radius:50%;
 
     background:var(--vinho);
+
     color:white;
 
     cursor:pointer;
 }
 
-/* ANIMAÇÕES */
+/* animações */
 @keyframes introFade{
     0%{opacity:1;}
-    70%{opacity:1;}
+    80%{opacity:1;}
     100%{
         opacity:0;
         visibility:hidden;
@@ -419,38 +324,10 @@ body{
     to{width:180px;}
 }
 
-@keyframes fadeUp{
-    from{
-        opacity:0;
-        transform:translateY(20px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-@keyframes titleFloat{
-    0%{transform:translateY(0);}
-    50%{transform:translateY(-6px);}
-    100%{transform:translateY(0);}
-}
-
 @keyframes pulseMusic{
     0%{transform:scale(1);}
     50%{transform:scale(1.08);}
     100%{transform:scale(1);}
-}
-
-@keyframes cardReveal{
-    from{
-        opacity:0;
-        transform:translateY(20px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
 }
 
 @keyframes carouselMove{
@@ -458,23 +335,6 @@ body{
     to{transform:translateX(-50%);}
 }
 
-@keyframes fadeModal{
-    from{opacity:0;}
-    to{opacity:1;}
-}
-
-@keyframes zoomModal{
-    from{
-        opacity:0;
-        transform:scale(.85);
-    }
-    to{
-        opacity:1;
-        transform:scale(1);
-    }
-}
-
-/* MOBILE */
 @media(max-width:700px){
 
     .gallery{
@@ -482,26 +342,11 @@ body{
             repeat(2,1fr);
     }
 
-    .gallery-item img{
-        height:170px;
-    }
-
     .carousel-track img{
         height:220px;
-        max-width:300px;
     }
 
-    .hero-card{
-        padding:25px;
-    }
-
-    .hero-card h1{
-        font-size:1.8rem;
-    }
-
-    .modal-nav{
-        width:40px;
-        height:40px;
-        font-size:1.2rem;
+    .gallery-item img{
+        height:170px;
     }
 }
