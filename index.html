@@ -3,70 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Celebração dos Casamentos - 2026</title>
+    <title>Celebração dos Casamentos - 2026</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Hero -->
     <section class="hero">
+        <div class="hero-overlay"></div>
 
-        <h1>Celebração dos Casamentos</h1>
+        <div class="hero-content">
+            <h1>Celebração dos Casamentos</h1>
 
-        <p class="subtitle">
-            Uma memória eterna de amor, fé e união
-        </p>
+            <p class="subtitle">
+                Uma memória eterna de amor, fé e união
+            </p>
 
-        <span class="event-date">
-            30 de Abril de 2026
-        </span>
-
+            <span class="event-date">
+                30 de Abril de 2026
+            </span>
+        </div>
     </section>
 
-    <!-- Contador -->
     <section class="countdown-section">
         <div id="countdown"></div>
     </section>
 
-    <!-- Slideshow -->
     <section class="slideshow-container">
-
         <img id="slideshow-image" src="public/foto1.jpg" alt="Slideshow">
-
     </section>
 
-    <!-- Galeria -->
     <main>
         <div class="gallery" id="gallery"></div>
 
         <div class="download-all">
             <button onclick="baixarTudo()">
-                📦 Baixar Todas
+                Baixar Todas as Fotos
             </button>
         </div>
     </main>
 
-    <!-- Modal -->
     <div id="modal" class="modal">
 
         <span class="close" onclick="fecharModal()">
             &times;
         </span>
 
-        <button class="nav prev" onclick="fotoAnterior()">
+        <button class="nav prev" onclick="fotoAnterior(event)">
             ❮
         </button>
 
         <img id="imgModal" class="modal-content">
 
-        <button class="nav next" onclick="proximaFoto()">
+        <button class="nav next" onclick="proximaFoto(event)">
             ❯
         </button>
 
     </div>
 
-    <!-- Voltar topo -->
     <button id="backToTop" onclick="voltarTopo()">
         ↑
     </button>
