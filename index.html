@@ -1,14 +1,103 @@
-<section class="music-player">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celebração dos Casamentos - 2026</title>
 
-    <button id="musicButton" onclick="toggleMusic()">
-        ♫ Tocar Música
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- INTRO -->
+    <div id="intro" class="intro">
+
+        <div class="intro-content">
+            <h2>Celebrando o Amor</h2>
+            <div class="intro-line"></div>
+        </div>
+
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-card">
+
+            <span class="hero-label">
+                Álbum Oficial
+            </span>
+
+            <h1>
+                Celebração dos Casamentos
+            </h1>
+
+            <p>
+                Memórias eternizadas em promessas,
+                abraços e histórias de amor.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- BOTÃO DE MÚSICA -->
+    <button id="musicButton" class="music-button" onclick="toggleMusic()">
+        ♫
     </button>
 
     <audio id="bgMusic" loop>
-        <source 
-            src="public/YTDown_YouTube_Danc-a-Comigo-Banda-Universos-A-Rainha-d_Media_aZkPhfFXTB0_009_128k.mp3" 
+        <source
+            src="public/YTDown_YouTube_Danc-a-Comigo-Banda-Universos-A-Rainha-d_Media_aZkPhfFXTB0_009_128k.mp3"
             type="audio/mpeg"
         >
     </audio>
 
-</section>
+    <!-- CARROSSEL -->
+    <section class="carousel-section">
+        <div id="carouselTrack" class="carousel-track"></div>
+    </section>
+
+    <!-- GALERIA -->
+    <main>
+
+        <section id="gallery" class="gallery"></section>
+
+        <div class="download-section">
+
+            <button onclick="baixarTudo()">
+                Baixar Álbum Completo
+            </button>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal">
+
+        <span class="close" onclick="fecharModal()">
+            &times;
+        </span>
+
+        <button class="modal-nav prev" onclick="fotoAnterior(event)">
+            ❮
+        </button>
+
+        <img id="imgModal" class="modal-image">
+
+        <button class="modal-nav next" onclick="proximaFoto(event)">
+            ❯
+        </button>
+
+    </div>
+
+    <!-- TOPO -->
+    <button id="backToTop" onclick="voltarTopo()">
+        ↑
+    </button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
