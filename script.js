@@ -1,18 +1,28 @@
 const totalFotos = 500;
-const gallery = document.getElementById("gallery");
 
-let fotoAtual = 0;
-let slideAtual = 0;
+const gallery = document.getElementById("gallery");
+const carouselTrack = document.getElementById("carouselTrack");
 
 const imagens = [];
 
-/* cria galeria */
+let fotoAtual = 0;
+
+/* galeria + carrossel */
 for(let i = 1; i <= totalFotos; i++){
 
     const nome = `foto${i}.jpg`;
 
     imagens.push(nome);
 
+    /* carrossel */
+    const carouselImg = document.createElement("img");
+    carouselImg.src = `public/${nome}`;
+
+    carouselImg.onclick = () => abrirModal(i - 1);
+
+    carouselTrack.appendChild(carouselImg);
+
+    /* galeria */
     const item = document.createElement("div");
     item.className = "gallery-item";
 
@@ -34,6 +44,19 @@ for(let i = 1; i <= totalFotos; i++){
     `;
 
     gallery.appendChild(item);
+}
+
+/* duplicação para loop infinito */
+for(let i = 1; i <= totalFotos; i++){
+
+    const nome = `foto${i}.jpg`;
+
+    const carouselImg = document.createElement("img");
+    carouselImg.src = `public/${nome}`;
+
+    carouselImg.onclick = () => abrirModal(i - 1);
+
+    carouselTrack.appendChild(carouselImg);
 }
 
 /* modal */
@@ -94,7 +117,7 @@ document.addEventListener("keydown", function(event){
     }
 });
 
-/* clicar fora fecha */
+/* fechar clicando fora */
 window.onclick = function(event){
 
     const modal = document.getElementById("modal");
@@ -103,20 +126,6 @@ window.onclick = function(event){
         fecharModal();
     }
 };
-
-/* slideshow rápido */
-setInterval(() => {
-
-    slideAtual++;
-
-    if(slideAtual >= imagens.length){
-        slideAtual = 0;
-    }
-
-    document.getElementById("slideshow-image").src =
-        `public/${imagens[slideAtual]}`;
-
-}, 1800);
 
 /* baixar tudo */
 function baixarTudo(){
