@@ -1,0 +1,26 @@
+@echo off
+setlocal enabledelayedexpansion
+
+set contador=1
+
+for %%F in (*) do (
+    if /I "%%~xF"==".jpg" (
+        ren "%%F" "!contador!.jpg"
+        set /a contador+=1
+    )
+    if /I "%%~xF"==".jpeg" (
+        ren "%%F" "!contador!.jpeg"
+        set /a contador+=1
+    )
+    if /I "%%~xF"==".png" (
+        ren "%%F" "!contador!.png"
+        set /a contador+=1
+    )
+    if /I "%%~xF"==".webp" (
+        ren "%%F" "!contador!.webp"
+        set /a contador+=1
+    )
+)
+
+echo Finalizado!
+pause
