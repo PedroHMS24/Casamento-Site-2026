@@ -1,19 +1,63 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Celebração dos Casamentos 2026</title>
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta
+name="description"
+content="Álbum oficial da Celebração dos Casamentos 2026">
+
+<title>
+Celebração dos Casamentos 2026
+</title>
+
 <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+<!-- LOADING -->
+<div id="loadingScreen" class="loading-screen">
+    <div class="loading-content">
+
+        <div class="loading-ring"></div>
+
+        <h2>
+            Carregando Memórias...
+        </h2>
+
+    </div>
+</div>
+
+<!-- MÚSICA (AUTOMÁTICA) -->
 <audio id="bgMusic" preload="auto" loop>
-    <source src="./public/musica-de-fundo.mp3" type="audio/mpeg">
+    <source
+    src="./public/musica-de-fundo.mp3"
+    type="audio/mpeg">
 </audio>
 
+<!-- PÉTALAS -->
+<div class="petalas">
+
+    <span style="left:10%; animation-duration:8s;">🌸</span>
+    <span style="left:25%; animation-duration:10s;">🌹</span>
+    <span style="left:40%; animation-duration:9s;">🌸</span>
+    <span style="left:60%; animation-duration:12s;">🌹</span>
+    <span style="left:80%; animation-duration:7s;">🌸</span>
+    <span style="left:90%; animation-duration:11s;">🌹</span>
+
+</div>
+
 <!-- INTRO -->
-<section id="intro" class="intro">
+<section
+id="intro"
+class="intro">
 
     <div class="intro-bg"></div>
     <div class="intro-overlay"></div>
@@ -39,7 +83,7 @@
 </section>
 
 <!-- HERO -->
-<section class="hero">
+<header class="hero">
 
     <div class="hero-box">
 
@@ -48,7 +92,7 @@
         </span>
 
         <h2>
-            💍 Celebrando o Amor 💍
+            Celebrando o Amor
         </h2>
 
         <p class="verse">
@@ -63,52 +107,93 @@
 
     </div>
 
-</section>
+</header>
+
+<!-- DIVISOR -->
+<div class="section-divider">
+🌹 💍 🌹
+</div>
 
 <!-- CARROSSEL -->
 <section class="carousel-section">
-    <div id="carouselTrack" class="carousel-track"></div>
+
+    <div
+    id="carouselTrack"
+    class="carousel-track">
+    </div>
+
 </section>
 
 <!-- GALERIA -->
 <main>
 
-    <section id="gallery" class="gallery"></section>
+    <section
+    id="gallery"
+    class="gallery">
+    </section>
 
     <div class="download-all">
+
         <button onclick="baixarTudo()">
             Baixar Álbum Completo
         </button>
+
     </div>
 
 </main>
 
 <!-- MODAL -->
-<div id="modal" class="modal">
+<div
+id="modal"
+class="modal">
 
-    <button class="close" onclick="fecharModal()">
+    <div class="modal-overlay"></div>
+
+    <button
+    class="close"
+    onclick="fecharModal()"
+    aria-label="Fechar">
         ✕
     </button>
 
-    <button class="nav prev" onclick="fotoAnterior(event)">
+    <button
+    class="nav prev"
+    onclick="fotoAnterior(event)"
+    aria-label="Foto anterior">
         ❮
     </button>
 
-    <img id="imgModal" class="modal-image">
+    <img
+    id="imgModal"
+    class="modal-image"
+    alt="Imagem ampliada">
 
-    <button class="nav next" onclick="proximaFoto(event)">
+    <button
+    class="nav next"
+    onclick="proximaFoto(event)"
+    aria-label="Próxima foto">
         ❯
     </button>
 
-    <a id="downloadCurrent"
-       class="download-current"
-       download>
+    <div
+    id="contadorModal"
+    class="contador-modal">
+    </div>
+
+    <a
+    id="downloadCurrent"
+    class="download-current"
+    download>
         Baixar Foto
     </a>
 
 </div>
 
-<button id="backToTop" onclick="voltarTopo()">
+<!-- BOTÃO TOPO -->
+<button
+id="backToTop"
+onclick="voltarTopo()"
+aria-label="Voltar ao topo">
 ↑
 </button>
 
@@ -116,3 +201,4 @@
 
 </body>
 </html>
+```
