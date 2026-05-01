@@ -1,4 +1,4 @@
-const totalFotos = 400;
+const totalFotos = 334;
 
 const gallery =
 document.getElementById("gallery");
