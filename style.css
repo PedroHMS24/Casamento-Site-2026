@@ -1,427 +1,113 @@
-@ -6,12 +6,23 @@ padding:0;
-box-sizing:border-box;
-}
-
-:root{
---vinho:#6d0f24;
---vinho-escuro:#450817;
---vermelho:#8f102f;
---dourado:#d4af37;
---branco:#ffffff;
-}
-
-body{
-font-family:'Cinzel', serif;
-overflow-x:hidden;
-background-color:#f7f4f2;
-
-background-image:
-background:
-linear-gradient(
-rgba(109,15,36,.15),
-rgba(109,15,36,.25)
-),
-url("./public/fundo-horizontal.jpg");
-
-background-size:cover;
-@ -20,11 +31,15 @@ background-repeat:no-repeat;
-background-attachment:fixed;
-}
-
-/* celular */
-/* mobile */
-@media (max-width:768px){
-
-body{
-background-image:
-background:
-linear-gradient(
-rgba(109,15,36,.15),
-rgba(109,15,36,.25)
-),
-url("./public/fundo-vertical.jpg");
-
-background-size:cover;
-@ -35,22 +50,7 @@ background-attachment:scroll;
-
-}
-
-/* overlay */
-body::before{
-content:"";
-position:fixed;
-inset:0;
-
-background:
-linear-gradient(
-rgba(255,255,255,.12),
-rgba(255,255,255,.18)
-);
-
-z-index:-1;
-}
-
-/* intro */
-/* INTRO */
-.intro{
-position:fixed;
-inset:0;
-@ -61,28 +61,36 @@ display:flex;
-justify-content:center;
-align-items:center;
-
-animation:
-introFade 7s forwards;
-animation:introFade 7s forwards;
-}
-
-.intro-bg{
-position:absolute;
-inset:0;
-
-background-image:
-url("./public/fundo-horizontal.png");
-background:
-linear-gradient(
-rgba(0,0,0,.55),
-rgba(0,0,0,.70)
-),
-url("./public/fundo-horizontal.jpg");
-
-background-size:cover;
-background-position:center;
-
-transform:scale(1.08);
-}
-
-@media (max-width:768px){
-
-.intro-bg{
-background-image:
-background:
-linear-gradient(
-rgba(0,0,0,.55),
-rgba(0,0,0,.70)
-),
-url("./public/fundo-vertical.jpg");
-
-background-size:cover;
-background-position:center;
-}
-
-}
-@ -92,9 +100,10 @@ position:absolute;
-inset:0;
-
-background:
-linear-gradient(
-rgba(0,0,0,.55),
-rgba(0,0,0,.70)
-radial-gradient(
-circle,
-transparent,
-rgba(0,0,0,.45)
-);
-}
-
-@ -112,29 +121,42 @@ background:
-rgba(255,255,255,.08);
-
-border:
-1px solid rgba(255,255,255,.20);
-1px solid rgba(255,255,255,.15);
-
-backdrop-filter:blur(16px);
-backdrop-filter:blur(18px);
-
-border-radius:30px;
-}
-
-animation:
-introZoom 2s ease;
-/* flores */
-.intro-content::before{
-content:"🌹";
-position:absolute;
-top:-20px;
-left:-20px;
-font-size:3rem;
-}
-
-.intro-content::after{
-content:"🌹";
-position:absolute;
-bottom:-20px;
-right:-20px;
-font-size:3rem;
-}
-
-.intro-top{
-color:#d4af37;
-color:var(--dourado);
-letter-spacing:8px;
-font-size:.9rem;
-}
-
-.intro-content h1{
-margin-top:20px;
-
-color:white;
-
-font-size:
-clamp(2rem,5vw,4.2rem);
-clamp(2rem,5vw,4rem);
-
-line-height:1.3;
-}
-@ -145,7 +167,24 @@ height:2px;
-
-margin:25px auto;
-
-background:#d4af37;
-background:var(--dourado);
-
-position:relative;
-}
-
-/* alianças */
-.intro-line::before{
-content:"💍";
-position:absolute;
-left:-30px;
-top:-12px;
-}
-
-.intro-line::after{
-content:"💍";
-position:absolute;
-right:-30px;
-top:-12px;
-}
-
-.intro-content p{
-@ -153,7 +192,7 @@ color:white;
-font-size:1.2rem;
-}
-
-/* hero */
-/* HERO */
-.hero{
-padding:80px 20px 40px;
-}
-@ -165,36 +204,52 @@ margin:auto;
-padding:40px;
-
-background:
-rgba(255,255,255,.88);
-
-backdrop-filter:blur(10px);
-rgba(255,255,255,.92);
-
-border-radius:25px;
-
-text-align:center;
-
-box-shadow:
-0 15px 35px rgba(0,0,0,.08);
-0 15px 35px rgba(109,15,36,.15);
-
-border-top:
-4px solid var(--dourado);
-}
-
-.hero-box span{
-color:#d4af37;
-.hero-mini{
-color:var(--dourado);
-letter-spacing:4px;
-}
-
-.hero-box h2{
-margin-top:20px;
-font-size:2.5rem;
-color:#6a0f25;
-color:var(--vinho);
-}
-
-.verse{
-margin-top:20px;
-
-font-size:1.15rem;
-line-height:2;
-
-font-style:italic;
-
-color:#4a1a24;
-}
-
-.hero-box p{
-.verse-ref{
-display:block;
-
-margin-top:15px;
-font-size:1rem;
-line-height:1.8;
-
-font-weight:700;
-
-color:var(--dourado);
-}
-
-/* carrossel */
-/* CARROSSEL */
-.carousel-section{
-overflow:hidden;
-margin:40px 0;
-@ -216,9 +271,12 @@ width:auto;
-border-radius:20px;
-
-cursor:pointer;
-
-box-shadow:
-0 12px 25px rgba(0,0,0,.15);
-}
-
-/* galeria */
-/* GALERIA */
-.gallery{
-max-width:1400px;
-margin:auto;
-@ -239,14 +297,13 @@ border-radius:20px;
-overflow:hidden;
-
-box-shadow:
-0 10px 20px rgba(0,0,0,.05);
-0 10px 20px rgba(109,15,36,.08);
-
-transition:.3s;
-}
-
-.gallery-item:hover{
-transform:
-translateY(-8px);
-transform:translateY(-8px);
-}
-
-.gallery-item img{
-@ -259,14 +316,20 @@ object-fit:cover;
-display:block;
-padding:14px;
-
-background:#6a0f25;
-background:
-linear-gradient(
-90deg,
-var(--vinho),
-var(--vermelho)
-);
-
-color:white;
-
-text-align:center;
-text-decoration:none;
-}
-
-/* botão álbum */
-/* botão geral */
-.download-all{
-text-align:center;
-margin:40px;
-@ -278,13 +341,18 @@ padding:14px 25px;
-border:none;
-border-radius:12px;
-
-background:#6a0f25;
-color:white;
-background:
-linear-gradient(
-90deg,
-var(--vinho),
-var(--vermelho)
-);
-
-color:white;
-cursor:pointer;
-}
-
-/* modal */
-/* MODAL */
-.modal{
-display:none;
-position:fixed;
-@ -303,6 +371,8 @@ margin-top:40px;
-
-max-width:90%;
-max-height:85vh;
-
-border-radius:15px;
-}
-
-.close{
-@ -322,7 +392,6 @@ rgba(255,255,255,.15);
-color:white;
-
-font-size:1.5rem;
-
-cursor:pointer;
-}
-
-@ -367,7 +436,13 @@ translateX(-50%);
-
-padding:14px 24px;
-
-background:#6a0f25;
-background:
-linear-gradient(
-90deg,
-var(--vinho),
-var(--vermelho)
-);
-
-color:white;
-
-border-radius:12px;
-@ -387,7 +462,13 @@ height:60px;
-border:none;
-border-radius:50%;
-
-background:#6a0f25;
-background:
-linear-gradient(
-90deg,
-var(--vinho),
-var(--vermelho)
-);
-
-color:white;
-
-cursor:pointer;
-@ -449,26 +530,11 @@ visibility:hidden;
-}
-}
-
-@keyframes introZoom{
-from{
-opacity:0;
-transform:
-scale(.8);
-}
-to{
-opacity:1;
-transform:
-scale(1);
-}
-}
-
-@keyframes slide{
-from{
-transform:
-translateX(0);
-transform:translateX(0);
-}
-to{
-transform:
-translateX(-50%);
-transform:translateX(-50%);
-}
-}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celebração dos Casamentos 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bgMusic" preload="auto" loop>
+    <source src="./public/musica-de-fundo.mp3" type="audio/mpeg">
+</audio>
+
+<section id="intro" class="intro">
+
+    <div class="intro-bg"></div>
+    <div class="intro-overlay"></div>
+
+    <div class="intro-content">
+
+        <span class="intro-top">
+            ✦ ÁLBUM OFICIAL ✦
+        </span>
+
+        <h1>
+            Celebração dos Casamentos
+        </h1>
+
+        <div class="intro-line"></div>
+
+        <p>
+            30 de Abril de 2026
+        </p>
+
+    </div>
+
+</section>
+
+<section class="hero">
+
+    <div class="hero-box">
+
+        <span class="hero-mini">
+            Memórias Eternizadas
+        </span>
+
+        <h2>
+            💍 Celebrando o Amor 💍
+        </h2>
+
+        <p class="verse">
+            "Aonde fores, irei eu...
+            O teu povo será o meu povo,
+            o teu Deus será o meu Deus."
+        </p>
+
+        <span class="verse-ref">
+            — Rute 1:16
+        </span>
+
+    </div>
+
+</section>
+
+<section class="carousel-section">
+    <div id="carouselTrack" class="carousel-track"></div>
+</section>
+
+<main>
+
+    <section id="gallery" class="gallery"></section>
+
+    <div class="download-all">
+        <button onclick="baixarTudo()">
+            Baixar Álbum Completo
+        </button>
+    </div>
+
+</main>
+
+<div id="modal" class="modal">
+
+    <button class="close" onclick="fecharModal()">
+        ✕
+    </button>
+
+    <button class="nav prev" onclick="fotoAnterior(event)">
+        ❮
+    </button>
+
+    <img id="imgModal" class="modal-image">
+
+    <button class="nav next" onclick="proximaFoto(event)">
+        ❯
+    </button>
+
+    <a id="downloadCurrent"
+       class="download-current"
+       download>
+       Baixar Foto
+    </a>
+
+</div>
+
+<button id="backToTop" onclick="voltarTopo()">
+↑
+</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>

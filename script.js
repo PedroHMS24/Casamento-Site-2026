@@ -1,52 +1,176 @@
-@ -17,11 +17,8 @@ let fotoAtual = 0;
+const totalFotos = 700;
+
+const gallery =
+document.getElementById("gallery");
+
+const carouselTrack =
+document.getElementById("carouselTrack");
+
+const music =
+document.getElementById("bgMusic");
+
+const imagens = [];
+
+let fotoAtual = 0;
+
+/* música */
 async function tocarMusica(){
 
 try{
-
-music.volume=.25;
-
+music.volume=.35;
 await music.play();
-
 }catch(error){}
 
 }
-@ -43,7 +40,7 @@ tocarMusica,
+
+window.addEventListener(
+"load",
+tocarMusica
+);
+
+document.addEventListener(
+"touchstart",
+tocarMusica,
+{ once:true }
+);
+
+document.addEventListener(
+"click",
+tocarMusica,
 { once:true }
 );
 
 /* gerar fotos */
-/* fotos */
 for(let i=1;i<=totalFotos;i++){
 
 const nome=`foto${i}.jpg`;
-@ -51,7 +48,7 @@ const nome=`foto${i}.jpg`;
+
 imagens.push(nome);
 
-/* carrossel */
-const carouselImg =
 const carouselImg=
 document.createElement("img");
 
 carouselImg.src=
-@ -65,7 +62,7 @@ carouselImg
+`./public/${nome}`;
+
+carouselImg.onclick=
+()=>abrirModal(i-1);
+
+carouselTrack.appendChild(
+carouselImg
 );
 
-/* galeria */
-const item =
 const item=
 document.createElement("div");
 
 item.className=
-@ -89,10 +86,10 @@ gallery.appendChild(item);
+"gallery-item";
+
+item.innerHTML=`
+<img
+src="./public/${nome}"
+loading="lazy"
+onclick="abrirModal(${i-1})">
+
+<a
+href="./public/${nome}"
+download
+class="photo-download">
+Baixar
+</a>
+`;
+
+gallery.appendChild(item);
 
 }
 
-/* duplicação para loop */
-/* duplicação loop */
+/* loop visual */
 for(let i=1;i<=totalFotos;i++){
 
-const clone =
 const clone=
 document.createElement("img");
 
 clone.src=
+`./public/foto${i}.jpg`;
+
+carouselTrack.appendChild(clone);
+
+}
+
+/* modal */
+function abrirModal(index){
+
+fotoAtual=index;
+
+document.getElementById(
+"modal"
+).style.display="block";
+
+atualizarModal();
+}
+
+function atualizarModal(){
+
+const src=
+`./public/${imagens[fotoAtual]}`;
+
+document.getElementById(
+"imgModal"
+).src=src;
+
+document.getElementById(
+"downloadCurrent"
+).href=src;
+}
+
+function fecharModal(){
+
+document.getElementById(
+"modal"
+).style.display="none";
+}
+
+function proximaFoto(e){
+
+e.stopPropagation();
+
+fotoAtual++;
+
+if(
+fotoAtual>=imagens.length
+){
+fotoAtual=0;
+}
+
+atualizarModal();
+}
+
+function fotoAnterior(e){
+
+e.stopPropagation();
+
+fotoAtual--;
+
+if(
+fotoAtual<0
+){
+fotoAtual=
+imagens.length-1;
+}
+
+atualizarModal();
+}
+
+function baixarTudo(){
+
+window.location.href=
+"./public/fotos.rar";
+}
+
+function voltarTopo(){
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+}

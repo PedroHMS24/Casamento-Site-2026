@@ -1,60 +1,54 @@
-@ -2,35 +2,26 @@
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta
-name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>
-Celebração dos Casamentos 2026
-</title>
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Celebração dos Casamentos 2026</title>
+<title>Celebração dos Casamentos 2026</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <audio id="bgMusic" preload="auto" loop>
-    <source
-    src="./public/musica-de-fundo.mp3"
-    type="audio/mpeg">
     <source src="./public/musica-de-fundo.mp3" type="audio/mpeg">
 </audio>
 
-<!-- INTRO -->
 <section id="intro" class="intro">
 
     <div class="intro-bg"></div>
-
     <div class="intro-overlay"></div>
 
     <div class="intro-content">
 
         <span class="intro-top">
-            ÁLBUM OFICIAL
             ✦ ÁLBUM OFICIAL ✦
         </span>
 
         <h1>
-@ -52,47 +43,42 @@ Celebração dos Casamentos 2026
+            Celebração dos Casamentos
+        </h1>
+
+        <div class="intro-line"></div>
+
+        <p>
+            30 de Abril de 2026
+        </p>
+
+    </div>
+
+</section>
+
+<section class="hero">
 
     <div class="hero-box">
 
-        <span>
         <span class="hero-mini">
             Memórias Eternizadas
         </span>
 
         <h2>
-            Celebrando o Amor
             💍 Celebrando o Amor 💍
         </h2>
 
-        <p>
-            Reviva cada momento,
-            cada abraço e cada promessa.
         <p class="verse">
             "Aonde fores, irei eu...
             O teu povo será o meu povo,
@@ -69,81 +63,51 @@ Celebração dos Casamentos 2026
 
 </section>
 
-<!-- CARROSSEL -->
 <section class="carousel-section">
-
-    <div
-    id="carouselTrack"
-    class="carousel-track">
-    </div>
-
     <div id="carouselTrack" class="carousel-track"></div>
 </section>
 
-<!-- GALERIA -->
 <main>
 
-    <section
-    id="gallery"
-    class="gallery">
-    </section>
     <section id="gallery" class="gallery"></section>
 
     <div class="download-all">
-
         <button onclick="baixarTudo()">
             Baixar Álbum Completo
         </button>
-
     </div>
 
 </main>
-@ -100,40 +86,29 @@ Celebração dos Casamentos 2026
-<!-- MODAL -->
+
 <div id="modal" class="modal">
 
-    <button
-    class="close"
-    onclick="fecharModal()">
     <button class="close" onclick="fecharModal()">
         ✕
     </button>
 
-    <button
-    class="nav prev"
-    onclick="fotoAnterior(event)">
     <button class="nav prev" onclick="fotoAnterior(event)">
         ❮
     </button>
 
-    <img
-    id="imgModal"
-    class="modal-image">
     <img id="imgModal" class="modal-image">
 
-    <button
-    class="nav next"
-    onclick="proximaFoto(event)">
     <button class="nav next" onclick="proximaFoto(event)">
         ❯
     </button>
 
-    <a
-    id="downloadCurrent"
-    class="download-current"
-    download>
     <a id="downloadCurrent"
        class="download-current"
        download>
-        Baixar Foto
+       Baixar Foto
     </a>
 
 </div>
 
-<button
-id="backToTop"
-onclick="voltarTopo()">
 <button id="backToTop" onclick="voltarTopo()">
 ↑
 </button>
 
+<script src="script.js"></script>
+
+</body>
+</html>
